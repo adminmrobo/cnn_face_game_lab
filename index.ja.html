@@ -50,8 +50,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta name="dc.language" content="ko">
 <meta property="og:title" content="顔当てゲーム — 20章で学ぶCNN">
 <meta property="og:description" content="CNNの公式10個を顔当てゲームの20章で。AIを知らなくても読めます。">
-<meta property="og:url" content="https://adminmrobo.github.io/cnn_face_game_lab/">
-<link rel="canonical" href="https://adminmrobo.github.io/cnn_face_game_lab/">
+<meta property="og:url" content="https://adminmrobo.github.io/cnn_face_game_lab/index.ja.html">
+<link rel="canonical" href="https://adminmrobo.github.io/cnn_face_game_lab/index.ja.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -434,6 +434,7 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
 </style>
 <!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
 
+
 <link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
 <div id="prog" aria-hidden="true"></div>
@@ -689,29 +690,29 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
 <div class="group" role="group" aria-label="顔を選ぶ"><span class="glabel">顔</span><button class="bt" data-face="0" aria-pressed="true">ハル</button><button class="bt" data-face="1" aria-pressed="false">シア</button><button class="bt" data-face="2" aria-pressed="false">モア</button></div>
       <div class="group"><button class="bt" data-act="num" aria-pressed="true">数字を見る</button><button class="bt" data-act="reset">元に戻す</button></div>
     </div>
-    <p class="small muted">Clicking a cell toggles 0 and 1. The three faces are schematic drawings that only differ in hair shape.</p>
+    <p class="small muted">マスを押すと0と1が切り替わります。3つの顔は髪型だけ変えた図式です。</p>
   <section class="kpis" id="k1" aria-live="polite"></section>
   <div class="eq" id="eq1"></div>
   <div class="insight" id="ins1" aria-live="polite"></div>
 </section>
   <section class="panel" id="pPx">
-    <h3>Try it yourself — split the cat picture into cells</h3>
-    <div class="cwrap"><canvas id="cPx" aria-label="The cat picture is split into a grid of cells, and each cell is turned into a brightness number."></canvas></div>
+    <h3>自分で試す — 猫の絵をマスに分ける</h3>
+    <div class="cwrap"><canvas id="cPx" aria-label="猫の絵を縦横の複数マスに分け、マスごとに明るさの数字へ変えた様子"></canvas></div>
     <div class="ctrl">
-      <div class="group"><label class="glabel" for="sPx">cells per side</label><input type="range" id="sPx" min="0" max="4" step="1" value="0"><span class="val" id="sPxv"></span></div>
+      <div class="group"><label class="glabel" for="sPx">一辺のマス数</label><input type="range" id="sPx" min="0" max="4" step="1" value="0"><span class="val" id="sPxv"></span></div>
       <div class="group"><button class="bt" data-act="num" aria-pressed="true">数字を見る</button></div>
     </div>
-    <p class="small muted">The AI-generated cat image is turned into grayscale, with each cell's brightness written from 0 (black) to 255 (white). Numbers only appear when the grid is 8 cells.</p>
+    <p class="small muted">AIで作った猫の画像を白黒にし、マスごとの明るさを0（黒）〜255（白）で書きました。数字は8マスのときだけ見えます。</p>
     <section class="kpis" id="kPx" aria-live="polite"></section>
     <div class="insight" id="insPx" aria-live="polite"></div>
   </section>
-  <div class="explain"><h4>Summary — what this chapter showed</h4>
+  <div class="explain"><h4>まとめ — この章で見たこと</h4>
     <ol>
-      <li>One face is 64 numbers. The picture is just those numbers repainted as colors.</li>
-      <li>The differences between the three people sit in a few cells near the top: bangs, long hair, and the headband.</li>
-      <li>Real photos have far more cells, and each cell holds a brightness between 0 and 255. At 8 cells a cat is hard to recognize; at around 64 cells it becomes recognizable.</li>
+      <li>顔一枚は数字64個です。絵は数字をもう一度色で塗っただけです。</li>
+      <li>三人の違いは上のほうの数マスに集まっています。ヘアバンド、長い髪、リボンの位置です。</li>
+      <li>実際の写真はマスがずっと多く、マスごとに0〜255の明るさが入ります。猫の絵を8マスに減らすと猫だか分かりにくく、64マスくらいになると見分けられます。</li>
     </ol>
-    <p class="lim"><b>Limit of this chapter:</b> turning things into numbers alone does not tell us who someone is. We need a way to compare the numbers.</p>
+    <p class="lim"><b>この章の限界：</b>数字に変えただけでは誰か分かりません。数字を比べる方法が必要です。</p>
   </div>
 </div>
 </section>
@@ -721,40 +722,40 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
 <div class="wrap">
   <div class="lvhead">
     <div class="hexno">2<small>number grid</small></div>
-    <div><h2>Why overlaying the whole thing breaks</h2>
-    <p class="sub"><span class="lvtag g">Method: compare same positions</span><span class="lvtag">Everyday: overlaying transparent film</span></p></div>
+    <div><h2>まるごと重ねると、なぜ崩れるのか</h2>
+    <p class="sub"><span class="lvtag g">方法：同じ位置で比べる</span><span class="lvtag">日常：透明フィルムを重ねる</span></p></div>
   </div>
-  <div class="why solo"><h4>Why start with this method</h4>
+  <div class="why solo"><h4>なぜこの方法から見るのか</h4>
     <ol>
-      <li><b>The simplest idea:</b> store the three face grids, then compare the new face with each one cell by cell at the same position. The person with the most matching cells is the answer.</li>
-      <li><b>Limit:</b> if the face shifts by just one cell sideways, the numbers at the same positions change.</li>
-      <li><b>Why the next chapter:</b> we need to look for patterns, not positions. The tool for that is the chapter 3 magnifier.</li>
+      <li><b>いちばん簡単な考え：</b>三人の顔盤を保存しておき、新しい顔と同じ位置のマス同士を比べます。同じマスが多い人が正解です。</li>
+      <li><b>限界：</b>顔が一マスでも横にずれると、同じ位置の数字が変わってしまいます。</li>
+      <li><b>次の章の理由：</b>位置ではなく模様を探す必要があります。その道具が3章の虫眼鏡です。</li>
     </ol>
-    <p class="easy">Simply put, it is like overlaying two sheets of transparent film. Even a slight offset means they no longer match.</p>
+    <p class="easy">簡単に言えば、透明フィルムを二枚重ねて見る方法です。少しでもずれるとぴったり合いません。</p>
   </div>
 <div class="talk" aria-label="実験前の会話">
-  <div class="line"><img data-who="robo" data-mood="coin" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>Just count the matching cells. All 64 match, that's 100 points!</p></div>
-  <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>Then press "one cell right" and see. Same Haru, but what happens to the score?</p></div>
-  <div class="line"><img data-who="asst" data-mood="report" alt="" aria-hidden="true"><b style="color:var(--c-asst)">Assistant</b><p>Below are the matching-cell counts against the three stored faces.</p></div>
+  <div class="line"><img data-who="robo" data-mood="coin" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>同じマスの数を数えればいいんでしょ？64マス全部合えば100点！</p></div>
+  <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>じゃあ「右に一マス」を押してみて。同じハルなのに点数がどうなるか。</p></div>
+  <div class="line"><img data-who="asst" data-mood="report" alt="" aria-hidden="true"><b style="color:var(--c-asst)">Assistant</b><p>保存しておいた三人の顔と、同じマスの数を下に出しました。</p></div>
 </div>
 <section class="panel" id="p2">
-  <h3>Try it yourself — count matching cells at the same positions</h3>
+  <h3>自分で試す — 同じ位置のマスを数える</h3>
   <div class="cwrap"><span class="stampd">説明用モデル · 実データではない</span><div class="mxrow" id="g2"></div></div>
     <div class="ctrl">
 <div class="group" role="group" aria-label="顔を選ぶ"><span class="glabel">顔</span><button class="bt" data-face="0" aria-pressed="true">ハル</button><button class="bt" data-face="1" aria-pressed="false">シア</button><button class="bt" data-face="2" aria-pressed="false">モア</button></div>
-<div class="group" role="group" aria-label="Move position"><span class="glabel">Position</span><button class="bt" data-sh="0,0" aria-pressed="true">Center</button><button class="bt" data-sh="1,0" aria-pressed="false">One cell right</button><button class="bt" data-sh="-1,0" aria-pressed="false">One cell left</button><button class="bt" data-sh="0,1" aria-pressed="false">One cell down</button><button class="bt" data-sh="0,-1" aria-pressed="false">One cell up</button></div>
+<div class="group" role="group" aria-label="Move position"><span class="glabel">Position</span><button class="bt" data-sh="0,0" aria-pressed="true">Center</button><button class="bt" data-sh="1,0" aria-pressed="false">右に一マス</button><button class="bt" data-sh="-1,0" aria-pressed="false">左に一マス</button><button class="bt" data-sh="0,1" aria-pressed="false">下に一マス</button><button class="bt" data-sh="0,-1" aria-pressed="false">上に一マス</button></div>
     </div>
   <section class="kpis" id="k2" aria-live="polite"></section>
   <div class="eq" id="eq2"></div>
   <div class="insight" id="ins2" aria-live="polite"></div>
 </section>
-  <div class="explain"><h4>Summary — what this chapter showed</h4>
+  <div class="explain"><h4>まとめ — この章で見たこと</h4>
     <ol>
-      <li>When Haru is in the center, the match with Haru's grid is all 64 cells. The match with Moa's grid is 60 cells, since only the headband spot differs.</li>
-      <li>Shift Haru one cell right and the matches with the three grids become 44, 44, and 44. You can no longer tell who it is.</li>
-      <li>People see a face shifted by one cell as the same face. Comparing by position alone can't do that.</li>
+      <li>真ん中にあるとき、ハルはハルの盤と64マスすべてが同じです。モアの盤とも60マスが同じです。違うのはヘアバンドの位置だけだからです。</li>
+      <li>ハルを右に一マス動かすと、三つの盤との同じマス数が44、44、44で同じになります。誰なのか見分けられません。</li>
+      <li>人は一マスずれた顔も同じ顔だと見ます。位置をそのまま比べる方法にはそれができません。</li>
     </ol>
-    <p class="lim"><b>Limit of this chapter:</b> whole-picture comparison is tied to "where things are." We need a way to see "what is there."</p>
+    <p class="lim"><b>この章の限界：</b>まるごと比べる方法は「どこにあるか」に縛られています。「何があるか」を見る方法が必要です。</p>
   </div>
   <div class="quiz" data-quiz="r2"></div>
 </div>
@@ -762,47 +763,47 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
 
 
 <!-- ===== 구간 2 ===== -->
-<div class="wrap"><figure class="gscene " data-img="sc_stage3" role="img" aria-label="On the monitor, a yellow window sweeps over a dot-art face of Haru, while the doctor, the assistant, the fruit-fly researcher, and the abacus bot stand around it."><div class="gst"><img data-who="doc" data-mood="board" class="opt" alt=""><img data-who="asst" data-mood="shock" alt=""><div class="gmon"><canvas data-kind="scan" width="128" height="72"></canvas></div><img data-who="fly" data-mood="clip" alt=""><img data-who="robo" data-mood="smile" class="opt" alt=""></div><figcaption class="gcap"><b>Part 2 · The Doctor's Magnifier (chapters 3–8)</b><span>PIXEL LAB · STAGE — Runner 1, the doctor, sweeps a small magnifier over the face to find patterns.</span></figcaption></figure></div>
+<div class="wrap"><figure class="gscene " data-img="sc_stage3" role="img" aria-label="モニターのハルのドット顔の上を黄色い窓が動き、博士と助手、ショウジョウバエ研究員、アバボットが囲んで立っています"><div class="gst"><img data-who="doc" data-mood="board" class="opt" alt=""><img data-who="asst" data-mood="shock" alt=""><div class="gmon"><canvas data-kind="scan" width="128" height="72"></canvas></div><img data-who="fly" data-mood="clip" alt=""><img data-who="robo" data-mood="smile" class="opt" alt=""></div><figcaption class="gcap"><b>第2部・博士の虫眼鏡（3〜8章）</b><span>PIXEL LAB・STAGE — 1番走者の博士が小さな虫眼鏡で顔を調べ、模様を探します。</span></figcaption></figure></div>
 <section class="level" id="r3">
 <div class="wrap">
   <div class="lvhead">
     <div class="hexno">3<small>magnifier</small></div>
-    <div><h2>Sweeping with the doctor's magnifier</h2>
-    <p class="sub"><span class="lvtag g">Method: convolution</span><span class="lvtag">Everyday: stamping as you walk past</span></p></div>
+    <div><h2>博士の虫眼鏡で走査</h2>
+    <p class="sub"><span class="lvtag g">方法：畳み込み</span><span class="lvtag">日常：判子を押しながら進む</span></p></div>
   </div>
   <div class="duo">
-    <div class="why"><h4>Why use this method</h4>
+    <div class="why"><h4>なぜこの方法を使うのか</h4>
       <ol>
-        <li><b>Problem:</b> the chapter 2 whole-picture comparison broke when shifted by even one cell.</li>
+        <li><b>問題：</b>2章のまるごと比較は、一マスずれただけで崩れました。</li>
         <li><b>解き方:</b> 小さな数字の板である<span class="jt" data-t="필터">虫めがね</span>を顔の上に置きます。重なったマス同士を掛けて、すべて足します。1マスずつずらして繰り返します。</li>
         <li><b>結果:</b> 位置ごとに点数が1つずつ出ます。この点数の表が<span class="jt" data-t="특징 맵">模様の地図</span>です。この計算全体が<span class="jt" data-t="합성곱">畳み込み</span>です。</li>
       </ol>
-      <p class="easy">Simply put, it is like holding up a small stencil at each spot and asking, "Is this pattern here?"</p>
+      <p class="easy">簡単に言えば、小さな型紙を当てて「ここにこの模様があるか？」を場所ごとに聞くことです。</p>
     </div>
-    <div class="mathbox"><h4>The assistant, who struggles with math formulas, asks on our behalf</h4>
-<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p>There are two Σ signs stacked together. Isn't this a super hard formula?</p></div>
-      <p class="school">In school math: multiply and add (the value of a linear expression like a·x + b·y + …)</p>
-      <div class="eqbig" aria-label="The value at row i, column j of the pattern map is the sum of multiplying each overlapping input value by the magnifier value">(X ∗ K)<sub>i,j</sub> = Σ<sub>m</sub> Σ<sub>n</sub> X<sub>i+m, j+n</sub> · K<sub>m,n</sub></div>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p>Σが二つも重なっています。これ、すごく難しい式じゃないですか？</p></div>
+      <p class="school">学校の数学で見ると：掛けて足す（一次式 a·x + b·y + … の値）</p>
+      <div class="eqbig" aria-label="模様マップのi行j列の値は、重なったマス同士で入力の値と虫眼鏡の値を掛け、すべて足したもの">(X ∗ K)<sub>i,j</sub> = Σ<sub>m</sub> Σ<sub>n</sub> X<sub>i+m, j+n</sub> · K<sub>m,n</sub></div>
       <div class="tw"><table class="tb"><tr><th>Piece</th><th>Meaning</th></tr>
-        <tr><td>X</td><td>Input number grid (face)</td></tr>
-        <tr><td>K</td><td>Magnifier number grid. K is the first letter of kernel</td></tr>
-        <tr><td>Σ (sigma)</td><td>A symbol meaning "add them all." It appears twice because we go over both rows and columns</td></tr>
-        <tr><td>i, j</td><td>Where the magnifier sits (which row, which column)</td></tr></table></div>
-      <div class="try"><b>Try it with numbers:</b> with the magnifier at the top left, the overlapping cells are 1, 2, 0, 1 and the magnifier is 1, 0, 0, 1. 1×1 + 2×0 + 0×0 + 1×1 = 2. The first cell of the pattern map is 2.</div>
-<div class="ask"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p>Ah, so it's multiplying overlapping cells and adding, repeated while changing the position!</p></div>
+        <tr><td>X</td><td>入力の数字盤（顔）</td></tr>
+        <tr><td>K</td><td>虫眼鏡の数字盤。Kはkernel（カーネル）の頭文字</td></tr>
+        <tr><td>Σ (sigma)</td><td>「すべて足せ」という記号。二つあるのは縦と横の両方を回るから</td></tr>
+        <tr><td>i, j</td><td>虫眼鏡を置いた位置（何行目、何列目）</td></tr></table></div>
+      <div class="try"><b>数字で一度やってみる：</b>虫眼鏡が左上にあるとき、重なるマスは1、2、0、1で、虫眼鏡は1、0、0、1です。1×1 + 2×0 + 0×0 + 1×1 = 2。模様マップの最初のマスは2です。</div>
+<div class="ask"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p>あ、重なったマス同士を掛けて足すのを、位置だけ変えながら繰り返すんですね！</p></div>
     </div>
   </div>
   <div class="pair">
-    <div><div class="tag fly">日常でいえば</div><p>It's like holding a stencil against a wall and sliding it along. The score is high where the stencil and the wall pattern match well.</p></div>
-    <div><div class="tag nn">CNNでは</div><p>One magnifier sweeps the whole face. Since the same magnifier is used at every position, it gives the same score wherever the pattern appears.</p></div>
+    <div><div class="tag fly">日常でいえば</div><p>型紙を壁に当てて横にずらしていく感じです。型と壁の模様がよく合う場所で点数が高く出ます。</p></div>
+    <div><div class="tag nn">CNNでは</div><p>虫眼鏡一つで顔全体を走査します。同じ虫眼鏡をすべての位置に使うので、模様がどこにあっても同じ点数を出します。</p></div>
   </div>
 <div class="talk" aria-label="実験前の会話">
-  <div class="line"><img data-who="doc" data-mood="board" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>This is the example from the original diagram: a 3×3 number grid swept by a 2×2 magnifier.</p></div>
-  <div class="line"><img data-who="robo" data-mood="coin" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>Only four calculations? I'll get the answer before you do!</p></div>
-  <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>Press "next position". A formula appears for each position.</p></div>
+  <div class="line"><img data-who="doc" data-mood="board" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>ショウジョウバエの本の例です。3×3の数字盤を2×2の虫眼鏡で走査します。</p></div>
+  <div class="line"><img data-who="robo" data-mood="coin" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>四回だけ計算すればいいんですね。答えは私が先に当てます！</p></div>
+  <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>「次の位置」を押してみて。一つずつ式が出てきます。</p></div>
 </div>
 <section class="panel" id="p3">
-  <h3>Try it yourself — multiply and add one position at a time</h3>
+  <h3>自分で試す — 一マスずつ掛けて足す</h3>
   <div class="cwrap"><span class="stampd">説明用モデル · 実データではない</span><div class="mxrow" id="g3"></div></div>
     <div class="ctrl">
       <div class="group"><button class="bt primary" data-act="next">Next position ▶</button><button class="bt" data-act="reset">Start over</button></div>
@@ -811,13 +812,13 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
   <div class="eq" id="eq3"></div>
   <div class="insight" id="ins3" aria-live="polite"></div>
 </section>
-  <div class="explain"><h4>Summary — what this chapter showed</h4>
+  <div class="explain"><h4>まとめ — この章で見たこと</h4>
     <ol>
-      <li>The results for the four positions are 2, 5, 1, 2. That matches the pattern map in the original diagram.</li>
-      <li>This magnifier has 1s only on the two diagonal cells. So the score is high where big numbers lie along a diagonal.</li>
-      <li>CNN tools multiply without flipping the magnifier. In mathematics this calculation is called cross-correlation. The original diagram also notes this point.</li>
+      <li>四か所の結果は2、5、1、2です。本の模様マップと同じです。</li>
+      <li>この虫眼鏡は斜めの二マスだけ1です。だから「斜め方向に大きい数字が並ぶ場所」で点数が高くなります。</li>
+      <li>CNNの道具は虫眼鏡を裏返さず、そのまま掛けます。数学ではこの計算を相互相関と呼びます。本にもこの点が書かれています。</li>
     </ol>
-    <p class="lim"><b>Limit of this chapter:</b> which pattern gets found depends on the numbers put into the magnifier. In the next chapter we try it on the face.</p>
+    <p class="lim"><b>この章の限界：</b>虫眼鏡にどんな数字を入れるかで、探す模様が変わります。次の章では顔に実際に当ててみます。</p>
   </div>
   <div class="quiz" data-quiz="r3"></div>
 </div>
@@ -828,42 +829,42 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
 <div class="wrap">
   <div class="lvhead">
     <div class="hexno">4<small>magnifier</small></div>
-    <div><h2>Each magnifier looks for a different pattern</h2>
-    <p class="sub"><span class="lvtag g">Method: choosing filters</span><span class="lvtag">Everyday: shape rulers</span></p></div>
+    <div><h2>虫眼鏡ごとに探す模様が違う</h2>
+    <p class="sub"><span class="lvtag g">方法：フィルター選び</span><span class="lvtag">日常：型のものさし</span></p></div>
   </div>
-  <div class="why solo"><h4>Why are there several magnifiers?</h4>
+  <div class="why solo"><h4>なぜ虫眼鏡が複数必要なのか</h4>
     <ol>
-      <li><b>Problem:</b> one magnifier finds only one pattern. To tell three people apart we need several clues.</li>
-      <li><b>Solution:</b> the doctor picked three magnifiers: find the dots, find vertical lines, find horizontal lines.</li>
-      <li><b>How to read it:</b> a +1 inside the magnifier means "this spot should be dark", and −1 means "this spot should be empty."</li>
+      <li><b>問題：</b>虫眼鏡一つでは模様を一つしか探せません。三人を見分けるには手がかりが複数必要です。</li>
+      <li><b>解決：</b>博士は虫眼鏡を三つ選びました。リボンを探すもの、縦の筋を探すもの、横の筋を探すものです。</li>
+      <li><b>読み方:</b> 虫めがね内の+1は「ここは濃くあるべき」、−1は「ここは空いているべき」という意味です。</li>
     </ol>
-    <p class="easy">Simply put, it's like alternately holding up a round ruler and a straight ruler.</p>
+    <p class="easy">簡単に言えば、丸い定規と直線の定規を交互に当てて見ることです。</p>
   </div>
 <div class="talk" aria-label="実験前の会話">
-  <div class="line"><img data-who="doc" data-mood="board" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>Let's hold the magnifiers against the three faces in turn. Which face gets the highest score?</p></div>
-  <div class="line"><img data-who="robo" data-mood="coin" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>With the find-the-dots magnifier, Haru gets first place. Haru is the only one with a dot!</p></div>
-  <div class="line"><img data-who="fly" data-mood="magnify" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>Try Moa too. The ribbon should look like a cluster as well.</p></div>
+  <div class="line"><img data-who="doc" data-mood="board" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>虫眼鏡を替えながら三つの顔に当ててみます。どの顔で点数が高く出るでしょうか？</p></div>
+  <div class="line"><img data-who="robo" data-mood="coin" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>リボンを探すなら、ハルが一番だよね。リボンはハルしかないもん！</p></div>
+  <div class="line"><img data-who="fly" data-mood="magnify" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>モアにも当ててみて。リボンもかたまりに見えるはず。</p></div>
 </div>
 <section class="panel" id="p4">
-  <h3>Try it yourself — face × magnifier = pattern map</h3>
+  <h3>自分で試す — 顔 × 虫眼鏡 = 模様マップ</h3>
   <div class="cwrap"><span class="stampd">説明用モデル · 実データではない</span><div class="mxrow" id="g4"></div></div>
     <div class="ctrl">
 <div class="group" role="group" aria-label="顔を選ぶ"><span class="glabel">顔</span><button class="bt" data-face="0" aria-pressed="true">ハル</button><button class="bt" data-face="1" aria-pressed="false">シア</button><button class="bt" data-face="2" aria-pressed="false">モア</button></div>
       <div class="group" role="group" aria-label="Choose a magnifier"><span class="glabel">Magnifier</span><button class="bt" data-filt="0" aria-pressed="true">番探し</button><button class="bt" data-filt="1" aria-pressed="false">縦線探し</button><button class="bt" data-filt="2" aria-pressed="false">横線探し</button><button class="bt" data-filt="3" aria-pressed="false">縦の境目探し</button><button class="bt" data-filt="4" aria-pressed="false">横の境目探し</button></div>
     </div>
-    <p class="small muted">On the pattern map, the greener the cell the higher the score, and red cells score below 0. The last two are the edge-finding magnifiers often seen in textbooks.</p>
+    <p class="small muted">模様マップの緑が濃いほど点数が高く、赤いマスは0より小さい点数です。後ろの二つは教科書によく出る境界検出の虫眼鏡です。</p>
   <section class="kpis" id="k4" aria-live="polite"></section>
   <div class="eq" id="eq4"></div>
   <div class="insight" id="ins4" aria-live="polite"></div>
 </section>
-  <div class="explain"><h4>Summary — what this chapter showed</h4>
+  <div class="explain"><h4>まとめ — この章で見たこと</h4>
     <ol>
-      <li>The top score for find-the-dots is 3 for Haru, 2 for Sena, and 3 for Moa. Moa's ribbon is also a dark cluster, so it looks like a dot.</li>
-      <li>Find-vertical-lines peaks at 3 for Sena. Find-horizontal-lines peaks at 3 for Moa.</li>
-      <li>A single magnifier can't separate them, but seen together they do. Haru is (3, 2, 1), Sena is (2, 3, 2), and Moa is (3, 2, 3).</li>
-      <li>Edge-finding magnifiers score high where colors change, like "dark on the left and empty on the right." The opposite-direction edge gives negative numbers<sup class="fn"><a href="#ref">[5]</a></sup>.</li>
+      <li>リボンを探す虫眼鏡の最高点は、ハル3、シア2、モア3です。モアのリボンも濃いかたまりなので、リボンのように見えます。</li>
+      <li>縦の筋を探す虫眼鏡はシアで3と最も高くなります。横の筋を探す虫眼鏡はモアで3と最も高くなります。</li>
+      <li>虫眼鏡一つでは見分けられませんが、三つ一緒に見ると区別できます。ハルは(3, 2, 1)、シアは(2, 3, 2)、モアは(3, 2, 3)です。</li>
+      <li>境界検出の虫眼鏡は「左が濃く右が空いている」ように色が変わる場所で点数が高くなります。向きが反対の境界では負の数が出ます<sup class="fn"><a href="#ref">[5]</a></sup>。</li>
     </ol>
-    <p class="lim"><b>Limit of this chapter:</b> here the doctor picked the magnifier numbers by hand. Real CNNs learn the magnifier numbers themselves (chapter 17).</p>
+    <p class="lim"><b>この章の限界：</b>ここでは博士が虫眼鏡の数字を手で選びました。実際のCNNは虫眼鏡の数字も学習で見つけます（17章）。</p>
   </div>
 </div>
 </section>
@@ -873,59 +874,59 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
 <div class="wrap">
   <div class="lvhead">
     <div class="hexno">5<small>magnifier</small></div>
-    <div><h2>How many cells is the pattern map?</h2>
-    <p class="sub"><span class="lvtag g">Method: output size formula</span><span class="lvtag">Everyday: fitting boxes on a shelf</span></p></div>
+    <div><h2>模様マップは何マスになるのか</h2>
+    <p class="sub"><span class="lvtag g">方法：出力サイズの式</span><span class="lvtag">日常：本棚に箱を入れる</span></p></div>
   </div>
   <div class="duo">
-    <div class="why"><h4>Why do we need this formula?</h4>
+    <div class="why"><h4>なぜこの式が必要なのか</h4>
       <ol>
-        <li><b>Problem:</b> sweeping an 8×8 face with a 3×3 magnifier gave a 6×6 pattern map. The size shrank.</li>
-        <li><b>Reason:</b> the magnifier can't go past the edge of the grid, so the number of positions it can stand on shrinks.</li>
-        <li><b>Solution:</b> count the number of possible positions with a formula in advance. It is essential when stacking many layers.</li>
+        <li><b>問題：</b>8×8の顔を3×3の虫眼鏡で走査したら、模様マップは6×6になりました。サイズが小さくなったのです。</li>
+        <li><b>理由:</b> 虫めがねが盤の外へは出られないため、立てる場所が減ります。</li>
+        <li><b>解決：</b>立てる位置の数を式で先に数えます。層を複数重ねるときに必ず必要です。</li>
       </ol>
-      <p class="easy">Simply put, it's counting how many 3-cell-wide boxes can be placed one cell at a time along an 8-cell-wide shelf.</p>
+      <p class="easy">簡単に言うと、幅8マスの本棚に幅3マスの箱を一マスずつずらして置ける場所を数えることです。</p>
     </div>
-    <div class="mathbox"><h4>The assistant, who struggles with math formulas, asks on our behalf</h4>
-<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p>There are even odd brackets in the fraction. What are those bent brackets?</p></div>
-      <p class="school">In school math: the number of terms in an arithmetic sequence (counting positions taken every S cells from the start)</p>
-      <div class="eqbig" aria-label="Output height is (input height + 2 × padding − magnifier height) divided by stride, rounded down, plus 1">H<sub>out</sub> = ⌊ (H + 2P − K) ÷ S ⌋ + 1</div>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p>分数にへんてこな括弧まで付いています。あの折れた括弧は何ですか？</p></div>
+      <p class="school">学校の数学で見ると：等差数列の項の個数（最初の位置から S マスずつ飛ばして数える）</p>
+      <div class="eqbig" aria-label="出力の高さは、入力の高さに 2 を掛けたパディングを足し、虫眼鏡の高さを引き、ストライドで割った商に 1 を足した値">H<sub>out</sub> = ⌊ (H + 2P − K) ÷ S ⌋ + 1</div>
       <div class="tw"><table class="tb"><tr><th>Piece</th><th>Meaning</th></tr>
-        <tr><td>H</td><td>Input height (cell count). Width W is counted the same way</td></tr>
-        <tr><td>K</td><td>Side length of the magnifier in cells</td></tr>
-        <tr><td>P</td><td>Number of border cells added around the edge (covered in chapter 6)</td></tr>
-        <tr><td>S</td><td>Number of cells skipped each step (covered in chapter 7)</td></tr>
-        <tr><td>⌊ ⌋</td><td>Symbol meaning round down, dropping the fraction part</td></tr></table></div>
-      <div class="try"><b>Try it with numbers:</b> the original diagram's example has H = 32, K = 3, P = 1, S = 1. (32 + 2 − 3) ÷ 1 + 1 = 32. It comes out to 32 cells, the same as the input.</div>
-<div class="ask"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p>So you divide the leftover cell count by the step size and add one for the first position!</p></div>
+        <tr><td>H</td><td>入力の高さ（マス数）。幅 W も同じ式で数える</td></tr>
+        <tr><td>K</td><td>虫眼鏡の一辺のマス数</td></tr>
+        <tr><td>P</td><td>縁に足したマス数（6章で扱う）</td></tr>
+        <tr><td>S</td><td>一度に飛ばすマス数（7章で扱う）</td></tr>
+        <tr><td>⌊ ⌋</td><td>小数点以下を切り捨てるという記号</td></tr></table></div>
+      <div class="try"><b>数字で一度やってみる：</b>本の例は H = 32、K = 3、P = 1、S = 1です。(32 + 2 − 3) ÷ 1 + 1 = 32。入力と同じ32マスになります。</div>
+<div class="ask"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p>残りのマス数を歩幅で割って、最初の一つを足すんですね！</p></div>
     </div>
   </div>
 <div class="talk" aria-label="実験前の会話">
-  <div class="line"><img data-who="doc" data-mood="board" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>Move the four sliders and predict the size of the pattern map.</p></div>
-  <div class="line"><img data-who="robo" data-mood="calc" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>Bigger numbers are better, right? Let's use a 7-cell magnifier!</p></div>
-  <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>Enlarge the magnifier and see how much the map shrinks.</p></div>
+  <div class="line"><img data-who="doc" data-mood="board" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>四つのつまみを動かして、模様マップのサイズを先に当ててみてください。</p></div>
+  <div class="line"><img data-who="robo" data-mood="calc" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>数字が大きいほどいいんじゃないの？虫眼鏡も7マスにしよう！</p></div>
+  <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>虫眼鏡を大きくしてみて。マップがどれだけ小さくなるか。</p></div>
 </div>
 <section class="panel" id="p5">
-  <h3>Try it yourself — output size calculator</h3>
+  <h3>自分で試す — 出力サイズ計算機</h3>
   <div class="cwrap"><span class="stampd">説明用モデル · 実データではない</span><div class="mxrow" id="g5"></div></div>
     <div class="ctrl">
       <div class="group"><label class="glabel" for="s5h">Input H</label><input type="range" id="s5h" min="4" max="32" value="8"><span class="val" id="s5hv"></span></div>
       <div class="group"><label class="glabel" for="s5k">Magnifier K</label><input type="range" id="s5k" min="1" max="7" value="3"><span class="val" id="s5kv"></span></div>
       <div class="group"><label class="glabel" for="s5p">Padding P</label><input type="range" id="s5p" min="0" max="3" value="0"><span class="val" id="s5pv"></span></div>
       <div class="group"><label class="glabel" for="s5s">Stride S</label><input type="range" id="s5s" min="1" max="3" value="1"><span class="val" id="s5sv"></span></div>
-      <div class="group"><button class="bt" data-act="pre32">Original diagram example (32, 3, 1, 1)</button><button class="bt" data-act="pre8">This page's face (8, 3, 0, 1)</button><button class="bt primary" data-act="lenet">Follow LeNet-5 ▶</button></div>
+      <div class="group"><button class="bt" data-act="pre32">本の例（32, 3, 1, 1）</button><button class="bt" data-act="pre8">このページの顔（8, 3, 0, 1）</button><button class="bt primary" data-act="lenet">Follow LeNet-5 ▶</button></div>
     </div>
   <section class="kpis" id="k5" aria-live="polite"></section>
   <div class="eq" id="eq5"></div>
   <div class="insight" id="ins5" aria-live="polite"></div>
 </section>
-  <div class="explain"><h4>Summary — what this chapter showed</h4>
+  <div class="explain"><h4>まとめ — この章で見たこと</h4>
     <ol>
-      <li>This page's face gives (8 + 0 − 3) ÷ 1 + 1 = 6. So the pattern map is 6×6.</li>
-      <li>The bigger the magnifier and the more cells skipped, the smaller the map. Adding padding makes it bigger.</li>
-      <li>Press "Follow LeNet-5" to step through how the size changes in an early CNN that read handwritten digits<sup class="fn"><a href="#ref">[2]</a></sup>. 32 → 28 → 14 → 10 → 5. Pooling is counted with the same formula: window size K, step S.</li>
-      <li>The width formula in the original diagram only writes 2P. On this page, to match the height formula, we change it to 2P<sub>w</sub> (padding on the width side).</li>
+      <li>このページの顔は (8 + 0 − 3) ÷ 1 + 1 = 6。だから模様マップは6×6です。</li>
+      <li>虫眼鏡が大きいほど、飛ばすマスが多いほどマップは小さくなります。パディングを増やすと大きくなります。</li>
+      <li>「LeNet-5をたどる」を押すと、手書き数字を読んだ初期のCNN<sup class="fn"><a href="#ref">[2]</a></sup>のサイズ変化を順に計算します。32 → 28 → 14 → 10 → 5です。まとめ（プーリング）も同じ式で数えます。領域の大きさはK、移動するマス数はSです。</li>
+      <li>本の幅の式には 2P としか書かれていません。このページでは高さの式に合わせ、2P<sub>w</sub>（幅側のパディング）に変えています。</li>
     </ol>
-    <p class="lim"><b>Limit of this chapter:</b> this formula applies when the magnifier positions are not spaced apart and the same number of cells is padded on both sides. The original diagram also notes these conditions.</p>
+    <p class="lim"><b>この章の限界：</b>この式は虫眼鏡のマスの間を空けず、両側に同じマス数を足す場合の式です。本にも同じ条件が書かれています。</p>
   </div>
   <div class="quiz" data-quiz="r5"></div>
 </div>
@@ -936,42 +937,42 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
 <div class="wrap">
   <div class="lvhead">
     <div class="hexno">6<small>magnifier</small></div>
-    <div><h2>Padding empty cells around the edge</h2>
-    <p class="sub"><span class="lvtag g">Method: padding</span><span class="lvtag">Everyday: a picture frame margin</span></p></div>
+    <div><h2>縁に空のマスを足す</h2>
+    <p class="sub"><span class="lvtag g">方法：パディング</span><span class="lvtag">日常：額縁の余白</span></p></div>
   </div>
-  <div class="why solo"><h4>Why use this method</h4>
+  <div class="why solo"><h4>なぜこの方法を使うのか</h4>
     <ol>
-      <li><b>Problem:</b> the map shrinks every time we sweep. After several layers no cells are left. Edge cells are only touched by the magnifier once or twice.</li>
+      <li><b>問題：</b>走査するたびにマップが小さくなります。層を何度も通ると残るマスがなくなります。縁のマスは虫眼鏡に一、二回しか当たりません。</li>
       <li><b>解き方:</b> 顔の周りに0が書かれたマスを1列足します。これが<span class="jt" data-t="패딩">パディング</span>です。</li>
-      <li><b>Result:</b> with a 3×3 magnifier and one row of padding, the output is the same size as the input.</li>
+      <li><b>結果:</b> 3×3の虫めがねに一列を付け足すと、出力が入力と同じ大きさになります。</li>
     </ol>
-    <p class="easy">Simply put, it's like adding white margin around a photo so the picture reaches the edge of the frame.</p>
+    <p class="easy">簡単に言えば、写真の周りに白い余白を付けて、額縁の端まで絵が見えるようにすることです。</p>
   </div>
 <div class="talk" aria-label="実験前の会話">
-  <div class="line"><img data-who="doc" data-mood="board" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>Turn padding on and off and watch the map size.</p></div>
-  <div class="line"><img data-who="robo" data-mood="coin" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>Adding 0s is free, right? Then let's add ten rows!</p></div>
-  <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>You just get more positions full of 0s. Turn on one row only.</p></div>
+  <div class="line"><img data-who="doc" data-mood="board" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>パディングをオン・オフしながら、マップのサイズを見てください。</p></div>
+  <div class="line"><img data-who="robo" data-mood="coin" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>0を付けるだけならタダでしょ？じゃあ十列くらい付けよう！</p></div>
+  <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>0ばかりが並ぶ場所が増えるだけだよ。一列だけオンにしてみて。</p></div>
 </div>
 <section class="panel" id="p6">
-  <h3>Try it yourself — turn padding on and off</h3>
+  <h3>自分で試す — パディングのオン・オフ</h3>
   <div class="cwrap"><span class="stampd">説明用モデル · 実データではない</span><div class="mxrow" id="g6"></div></div>
     <div class="ctrl">
 <div class="group" role="group" aria-label="顔を選ぶ"><span class="glabel">顔</span><button class="bt" data-face="0" aria-pressed="true">ハル</button><button class="bt" data-face="1" aria-pressed="false">シア</button><button class="bt" data-face="2" aria-pressed="false">モア</button></div>
       <div class="group" role="group" aria-label="Padding"><span class="glabel">Padding</span><button class="bt" data-pad="0" aria-pressed="true">None (P = 0)</button><button class="bt" data-pad="1" aria-pressed="false">One row (P = 1)</button></div>
     </div>
-    <p class="small muted">The magnifier is fixed to find-the-dots. The dashed cells are the added 0s.</p>
+    <p class="small muted">虫眼鏡はリボン探しに固定しています。点線のマスが足した0です。</p>
   <section class="kpis" id="k6" aria-live="polite"></section>
   <div class="eq" id="eq6"></div>
   <div class="insight" id="ins6" aria-live="polite"></div>
 </section>
-  <div class="explain"><h4>Summary — what this chapter showed</h4>
+  <div class="explain"><h4>まとめ — この章で見たこと</h4>
     <ol>
-      <li>Without padding the 8×8 shrinks to 6×6. With one row of padding, (8 + 2 − 3) ÷ 1 + 1 = 8, so it stays 8×8.</li>
-      <li>Padded cells are 0, so multiplying them gives 0. They don't create new patterns.</li>
-      <li>The original diagram's 32-cell example also stays 32 cells because one row of padding was added.</li>
-      <li>Patterns sitting on the edge are no longer missed. That's why the later chapters keep one row of padding on.</li>
+      <li>パディングがないと8×8が6×6に縮みます。一列足すと (8 + 2 − 3) ÷ 1 + 1 = 8。そのまま8×8です。</li>
+      <li>付け足したマスは0なので、掛けても0のままです。新しい模様は作りません。</li>
+      <li>本の32マスの例が32マスになるのも、一列足したからです。</li>
+      <li>縁に付いた模様も見落とさなくなります。だから以降の章では、一列のパディングをオンにしたまま進みます。</li>
     </ol>
-    <p class="lim"><b>Limit of this chapter:</b> keeping the size costs more positions to calculate. To shrink on purpose, use the stride from the next chapter.</p>
+    <p class="lim"><b>この章の限界：</b>サイズを保つ代わりに計算する位置が増えます。逆にわざと小さくしたいときは、次の章のストライドを使います。</p>
   </div>
 </div>
 </section>
@@ -981,41 +982,41 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
 <div class="wrap">
   <div class="lvhead">
     <div class="hexno">7<small>magnifier</small></div>
-    <div><h2>Sweeping by skipping cells</h2>
-    <p class="sub"><span class="lvtag g">Method: stride</span><span class="lvtag">Everyday: climbing stairs two at a time</span></p></div>
+    <div><h2>飛ばしながら走査</h2>
+    <p class="sub"><span class="lvtag g">方法：ストライド</span><span class="lvtag">日常：階段を二段ずつ上る</span></p></div>
   </div>
-  <div class="why solo"><h4>Why use this method</h4>
+  <div class="why solo"><h4>なぜこの方法を使うのか</h4>
     <ol>
-      <li><b>Problem:</b> sweeping a large photo one cell at a time means too many positions to calculate.</li>
+      <li><b>問題：</b>大きな写真を一マスずつ走査すると、計算する位置が多すぎます。</li>
       <li><b>解き方:</b> 虫めがねを2マス、3マスずつ飛ばして動かします。飛ばすマス数が<span class="jt" data-t="스트라이드">ストライド</span>です。</li>
-      <li><b>Result:</b> jumping two cells at a time shrinks one side of the map to about half.</li>
+      <li><b>結果：</b>二マスずつ飛ばすと、マップの一辺はおよそ半分になります。</li>
     </ol>
-    <p class="easy">Simply put, it's like climbing stairs two at a time. You go faster, but some steps get skipped.</p>
+    <p class="easy">簡単に言うと、階段を二段ずつ上ることです。速く進めますが、踏まないマスが出てきます。</p>
   </div>
 <div class="talk" aria-label="実験前の会話">
-  <div class="line"><img data-who="robo" data-mood="coin" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>Jumping three cells at a time cuts the work to a ninth. What a bargain!</p></div>
-  <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>What if the dots fall in between? Set S to 3 and check the top score.</p></div>
-  <div class="line"><img data-who="asst" data-mood="report" alt="" aria-hidden="true"><b style="color:var(--c-asst)">Assistant</b><p>Below are the magnifier positions and the top score.</p></div>
+  <div class="line"><img data-who="robo" data-mood="coin" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>三マスずつ飛ばせば計算は九分の一でしょ。得だね！</p></div>
+  <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>その間にリボンがあったら？Sを3にして最高点を見てみて。</p></div>
+  <div class="line"><img data-who="asst" data-mood="report" alt="" aria-hidden="true"><b style="color:var(--c-asst)">Assistant</b><p>虫眼鏡が止まった場所と最高点を下に出しました。</p></div>
 </div>
 <section class="panel" id="p7">
-  <h3>Try it yourself — change the number of cells skipped</h3>
+  <h3>自分で試す — 飛ばすマス数を変える</h3>
   <div class="cwrap"><span class="stampd">説明用モデル · 実データではない</span><div class="mxrow" id="g7"></div></div>
     <div class="ctrl">
 <div class="group" role="group" aria-label="顔を選ぶ"><span class="glabel">顔</span><button class="bt" data-face="0" aria-pressed="true">ハル</button><button class="bt" data-face="1" aria-pressed="false">シア</button><button class="bt" data-face="2" aria-pressed="false">モア</button></div>
       <div class="group" role="group" aria-label="Skip"><span class="glabel">Skip</span><button class="bt" data-st="1" aria-pressed="true">S = 1</button><button class="bt" data-st="2" aria-pressed="false">S = 2</button><button class="bt" data-st="3" aria-pressed="false">S = 3</button></div>
     </div>
-    <p class="small muted">The magnifier is find-the-dots. The yellow border on the face grid is the position where the magnifier sits (the top-left cell).</p>
+    <p class="small muted">虫眼鏡はリボン探しです。顔盤の黄色い枠は、虫眼鏡が止まった場所（左上のマス）です。</p>
   <section class="kpis" id="k7" aria-live="polite"></section>
   <div class="eq" id="eq7"></div>
   <div class="insight" id="ins7" aria-live="polite"></div>
 </section>
-  <div class="explain"><h4>Summary — what this chapter showed</h4>
+  <div class="explain"><h4>まとめ — この章で見たこと</h4>
     <ol>
-      <li>With S = 1 there are 36 positions, with S = 2 there are 9, and with S = 3 there are 4. The maps are 6×6, 3×3, and 2×2.</li>
-      <li>Skipping can step past the exact spot where a pattern fits. Check whether the top score drops in the numeric summary.</li>
-      <li>With the formula, (8 − 3) ÷ 2 = 2.5, drop the fraction to get 2, and add 1 for 3.</li>
+      <li>S = 1なら36か所、S = 2なら9か所、S = 3なら4か所に立ちます。地図は6×6、3×3、2×2です。</li>
+      <li>飛ばすと、模様がぴたり合う場所を通り過ぎるかもしれません。最高得点が下がっていないか、数値の要約で確かめてください。</li>
+      <li>式で書くと (8 − 3) ÷ 2 = 2.5、小数点以下を捨てて2、そこに1を足して3です。</li>
     </ol>
-    <p class="lim"><b>Limit of this chapter:</b> skipping is fast, but it leaves some spots unchecked. Chapter 9's pooling is another way to shrink without missing spots.</p>
+    <p class="lim"><b>この章の限界：</b>飛ばす方法は速いですが、見落とす位置ができます。見落とさずに縮める別の方法が9章のまとめです。</p>
   </div>
   <div class="quiz" data-quiz="r7"></div>
 </div>
@@ -1026,37 +1027,37 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
 <div class="wrap">
   <div class="lvhead">
     <div class="hexno">8<small>magnifier</small></div>
-    <div><h2>Erase scores below 0</h2>
-    <p class="sub"><span class="lvtag g">Method: ReLU</span><span class="lvtag">Everyday: grading without penalties</span></p></div>
+    <div><h2>0より小さい点数は消す</h2>
+    <p class="sub"><span class="lvtag g">方法：ReLU</span><span class="lvtag">日常：減点のない採点</span></p></div>
   </div>
   <div class="duo">
-    <div class="why"><h4>Why use this method</h4>
+    <div class="why"><h4>なぜこの方法を使うのか</h4>
       <ol>
-        <li><b>Problem:</b> the pattern map also contains negative numbers. They mean "the opposite of this pattern," but when added later they drag down good scores.</li>
-        <li><b>Another reason:</b> if we only multiply and add many times, it ends up equal to one multiply-and-add. There's no point stacking layers.</li>
-        <li><b>Solution:</b> set anything below 0 to 0 and leave anything above unchanged. This rule is <span class="jt" data-t="ReLU">ReLU</span>.</li>
+        <li><b>問題：</b>模様マップには負の数も出ます。「この模様と反対だ」という意味ですが、後で足し合わせるとき良い点数を減らしてしまいます。</li>
+        <li><b>もう一つの理由：</b>掛けて足すだけを何度繰り返すと、結局一回の掛け算と足し算と同じになります。層を重ねる意味がなくなります。</li>
+        <li><b>解決：</b>0より小さければ0にし、大きければそのままにします。このルールが<span class="jt" data-t="ReLU">ReLU</span>です。</li>
       </ol>
-      <p class="easy">Simply put, it's grading that gives points only for correct answers and records wrong answers as 0 without a penalty.</p>
+      <p class="easy">簡単に言うと、正解した問題だけに点を与え、不正解の問題は減点せず0点のままにする採点です。</p>
     </div>
-    <div class="mathbox"><h4>The assistant, who struggles with math formulas, asks on our behalf</h4>
-<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p>There's a word "max" inside the formula. Is that also a calculation?</p></div>
-      <p class="school">In school math: a function whose formula changes by interval (a relative of the absolute value function)</p>
-      <div class="eqbig" aria-label="f(x) is the larger of 0 and x">f(x) = max(0, x)</div>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p>式の中に max という文字があります。これも計算ですか？</p></div>
+      <p class="school">学校の数学で見ると：区間によって式が変わる関数（絶対値関数の親戚）</p>
+      <div class="eqbig" aria-label="f(x)は0とxのうち大きいほう">f(x) = max(0, x)</div>
       <div class="tw"><table class="tb"><tr><th>Piece</th><th>Meaning</th></tr>
-        <tr><td>x</td><td>The score in one cell of the pattern map</td></tr>
-        <tr><td>max(0, x)</td><td>Pick the larger of 0 and x</td></tr>
-        <tr><td>f(x)</td><td>The score after fixing</td></tr></table></div>
-      <div class="try"><b>Try it with numbers:</b> if the score is −2, max(0, −2) = 0. If the score is 3, max(0, 3) = 3. Only negatives become 0; the rest stay as they are.</div>
-<div class="ask"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p>It's just picking the bigger one. A floor at 0 now stops things going lower!</p></div>
+        <tr><td>x</td><td>模様マップの一マスに書かれた点数</td></tr>
+        <tr><td>max(0, x)</td><td>0とxのうち大きいほうを選ぶ</td></tr>
+        <tr><td>f(x)</td><td>直した後の点数</td></tr></table></div>
+      <div class="try"><b>数字で一度やってみる：</b>点数が−2なら max(0, −2) = 0。点数が3なら max(0, 3) = 3。負の数だけ0になり、残りはそのままです。</div>
+<div class="ask"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p>二つのうち大きいほうを選ぶだけなんですね。0より下に下がれない床ができました！</p></div>
     </div>
   </div>
 <div class="talk" aria-label="実験前の会話">
-  <div class="line"><img data-who="doc" data-mood="board" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>Let's apply this rule to the pattern map. Watch how the red cells change.</p></div>
-  <div class="line"><img data-who="robo" data-mood="coin" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>Negative numbers are still numbers, so why throw them away? That's a waste!</p></div>
-  <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>Toggle on and off and compare the "sum of the remaining signals."</p></div>
+  <div class="line"><img data-who="doc" data-mood="board" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>模様マップにこのルールを当てはめてみます。赤いマスがどうなるか見てください。</p></div>
+  <div class="line"><img data-who="robo" data-mood="coin" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>負の数も数字なのに、なぜ捨てるの？もったいないよ。</p></div>
+  <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>オン・オフを切り替えながら「残った信号の合計」を比べてみてください。</p></div>
 </div>
 <section class="panel" id="p8">
-  <h3>Try it yourself — before and after erasing negatives</h3>
+  <h3>自分で試す — 負の数を消す前と後</h3>
   <div class="cwrap"><span class="stampd">説明用モデル · 実データではない</span><div class="mxrow" id="g8"></div></div>
     <div class="ctrl">
 <div class="group" role="group" aria-label="顔を選ぶ"><span class="glabel">顔</span><button class="bt" data-face="0" aria-pressed="true">ハル</button><button class="bt" data-face="1" aria-pressed="false">シア</button><button class="bt" data-face="2" aria-pressed="false">モア</button></div>
@@ -1067,55 +1068,55 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
   <div class="eq" id="eq8"></div>
   <div class="insight" id="ins8" aria-live="polite"></div>
 </section>
-  <div class="explain"><h4>Summary — what this chapter showed</h4>
+  <div class="explain"><h4>まとめ — この章で見たこと</h4>
     <ol>
-      <li>The red cells (negatives) all become 0. The green cells stay as they are.</li>
-      <li>What remains is only the signal "this pattern is here." The later steps become easier to read.</li>
-      <li>Graphed, it's a bent line stuck to the floor at 0 until it rises diagonally from 0.</li>
+      <li>赤いマス（負の数）がすべて0になります。緑のマスはそのまま残ります。</li>
+      <li>残るのは「この模様がここにある」という信号だけです。後の段階が読みやすくなります。</li>
+      <li>グラフにすると、0までは床に張り付いていて、0から斜めに上がる折れ線です。</li>
     </ol>
-    <p class="lim"><b>Limit of this chapter:</b> the pattern map is still large at 8×8. If the face shifts a little, the signals shift too. The next part summarizes them.</p>
+    <p class="lim"><b>この章の限界:</b> 模様の地図がまだ8×8と大きいです。顔が少し動くと信号も一緒に動きます。次のパートで要約します。</p>
   </div>
   <div class="quiz" data-quiz="r8"></div>
 </div>
 </section>
 
 <!-- ===== 구간 3 ===== -->
-<div class="wrap"><figure class="gscene " data-img="sc_stage9" role="img" aria-label="On the monitor, a four-cell region shrinks into one cell while the fruit-fly researcher, Sena, Moa, and the abacus bot watch"><div class="gst"><img data-who="fly" data-mood="magnify" class="opt" alt=""><img data-who="sia" data-mood="smile" alt=""><div class="gmon"><canvas data-kind="pool" width="128" height="72"></canvas></div><img data-who="moa" data-mood="cheer" alt=""><img data-who="robo" data-mood="wow" class="opt" alt=""></div><figcaption class="gcap"><b>Part 3 · The Fruit Fly's Summary (chapters 9–12)</b><span>PIXEL LAB · STAGE — Runner 2, the fruit-fly researcher, keeps only the strong signals and summarizes.</span></figcaption></figure></div>
+<div class="wrap"><figure class="gscene " data-img="sc_stage9" role="img" aria-label="モニターの四マスの区画が一マスに縮む様子を、ショウジョウバエ研究員とシア、モア、アバボットが見ています"><div class="gst"><img data-who="fly" data-mood="magnify" class="opt" alt=""><img data-who="sia" data-mood="smile" alt=""><div class="gmon"><canvas data-kind="pool" width="128" height="72"></canvas></div><img data-who="moa" data-mood="cheer" alt=""><img data-who="robo" data-mood="wow" class="opt" alt=""></div><figcaption class="gcap"><b>第3部・ショウジョウバエのまとめ（9〜12章）</b><span>PIXEL LAB・STAGE — 2番走者のショウジョウバエ研究員が、強い信号だけを残してまとめます。</span></figcaption></figure></div>
 <section class="level" id="r9">
 <div class="wrap">
   <div class="lvhead">
     <div class="hexno">9<small>まとめ</small></div>
-    <div><h2>The fruit fly's summary — keep only the largest value in each region</h2>
-    <p class="sub"><span class="lvtag g">Method: max pooling</span><span class="lvtag">Everyday: each class's top score</span></p></div>
+    <div><h2>ショウジョウバエのまとめ — 区画ごとに最大値だけ</h2>
+    <p class="sub"><span class="lvtag g">方法：最大プーリング</span><span class="lvtag">日常：クラスごとの最高点</span></p></div>
   </div>
   <div class="duo">
-    <div class="why"><h4>Why use this method</h4>
+    <div class="why"><h4>なぜこの方法を使うのか</h4>
       <ol>
-        <li><b>Problem:</b> a large pattern map means many more calculations for the later steps. A signal shifted by just one cell gives a different map.</li>
+        <li><b>問題：</b>模様マップが大きいと後の段階の計算が多くなります。信号の位置が一マスずれるだけで、別のマップになってしまいます。</li>
         <li><b>解き方:</b> 地図を2×2の区画に分け、区画ごとに一番大きい値だけを残します。これが<span class="jt" data-t="풀링">最大プーリング</span>です。</li>
-        <li><b>Result:</b> the width and height are halved. The fact that "a pattern was near here" is kept.</li>
+        <li><b>結果：</b>縦と横がそれぞれ半分になります。「この近くに模様があった」という事実は残ります。</li>
       </ol>
-      <p class="easy">Simply put, it's like recording just the top scorer from each class.</p>
+      <p class="easy">簡単に言うと、クラスごとに最高得点の一人だけを書き出すことです。</p>
     </div>
-    <div class="mathbox"><h4>The assistant, who struggles with math formulas, asks on our behalf</h4>
-<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p>This time there's no formula, just "2×2, S = 2" written. What's the code?</p></div>
-      <p class="school">In school math: picking the maximum from a set of data</p>
-      <div class="eqbig" aria-label="Each output cell is the largest of the four values in a 2 by 2 region">Each output cell = max(the four values in the region)</div>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p>今度は式がなく「2×2、S = 2」としか書いてありません。暗号ですか？</p></div>
+      <p class="school">学校の数学で見ると：データの最大値を選ぶ</p>
+      <div class="eqbig" aria-label="出力の一マス = 2×2の区画の中の四つの値のうち最大のもの">出力の一マス = max（区画の中の四つの値）</div>
       <div class="tw"><table class="tb"><tr><th>Piece</th><th>Meaning</th></tr>
-        <tr><td>2×2</td><td>Size of one region (four cells)</td></tr>
-        <tr><td>S = 2</td><td>The region moves two cells at a time, so regions don't overlap</td></tr>
-        <tr><td>max</td><td>The largest of the four</td></tr></table></div>
-      <div class="try"><b>Try it with numbers:</b> the top-left region of the original diagram is 1, 3, 5, 6. The largest is 6. The first cell of the summary is 6.</div>
-<div class="ask"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p>Looking at four cells and writing down just the biggest number!</p></div>
+        <tr><td>2×2</td><td>一つの区画の大きさ（四マス）</td></tr>
+        <tr><td>S = 2</td><td>区画を二マスずつずらす。だから区画は重なりません</td></tr>
+        <tr><td>max</td><td>四つのうち最大の値</td></tr></table></div>
+      <div class="try"><b>数字で一度やってみる：</b>本の左上の区画は1、3、5、6です。最大値は6。まとめ盤の最初のマスが6になります。</div>
+<div class="ask"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p>四マスを見て、一番大きい数字を一つだけ書き写すんですね！</p></div>
     </div>
   </div>
 <div class="talk" aria-label="実験前の会話">
-  <div class="line"><img data-who="doc" data-mood="board" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>The fruit-fly researcher summarizes the original diagram's 4×4 example.</p></div>
-  <div class="line"><img data-who="robo" data-mood="coin" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>Sixteen cells down to four? Throwing away twelve is a loss!</p></div>
-  <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>It's not throwing away, it's choosing. Press "next region."</p></div>
+  <div class="line"><img data-who="doc" data-mood="board" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>本の4×4の例を、ショウジョウバエ研究員がまとめます。</p></div>
+  <div class="line"><img data-who="robo" data-mood="coin" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>十六マスを四マスにするの？十二マス捨てるのは損だよ！</p></div>
+  <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>捨てるのではなく選ぶのです。「次の区画」を押してみて。</p></div>
 </div>
 <section class="panel" id="p9">
-  <h3>Try it yourself — pick one from each region</h3>
+  <h3>自分で試す — 区画ごとに一つ選ぶ</h3>
   <div class="cwrap"><span class="stampd">説明用モデル · 実データではない</span><div class="mxrow" id="g9"></div></div>
     <div class="ctrl">
       <div class="group"><button class="bt primary" data-act="next">Next region ▶</button><button class="bt" data-act="reset">Start over</button></div>
@@ -1124,13 +1125,13 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
   <div class="eq" id="eq9"></div>
   <div class="insight" id="ins9" aria-live="polite"></div>
 </section>
-  <div class="explain"><h4>Summary — what this chapter showed</h4>
+  <div class="explain"><h4>まとめ — この章で見たこと</h4>
     <ol>
-      <li>The maxima of the four regions are 6, 4, 4, 3. That matches the original diagram's result.</li>
+      <li>四つの区画の最大値は6、4、4、3です。本の結果と同じです。</li>
       <li>16マスが4マスに減りました。後ろの段の計算が4分の1になります。</li>
-      <li>Which cell in a region held the big value gets erased. That's why it doesn't flinch at small position shifts.</li>
+      <li>区画の中で大きい値がどのマスにあったかは消えます。少しの位置の違いに振り回されにくくなる理由です。</li>
     </ol>
-    <p class="lim"><b>Limit of this chapter:</b> only the largest value survives, so information from the other three is lost. We compare with another summary method.</p>
+    <p class="lim"><b>この章の限界：</b>最大値一つだけを見るので、残り三つの情報は消えます。別のまとめ方と比べてみます。</p>
   </div>
   <div class="quiz" data-quiz="r9"></div>
 </div>
@@ -1141,39 +1142,39 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
 <div class="wrap">
   <div class="lvhead">
     <div class="hexno">10<small>summary</small></div>
-    <div><h2>Summarize with averages</h2>
-    <p class="sub"><span class="lvtag g">Method: average pooling</span><span class="lvtag">Everyday: class average score</span></p></div>
+    <div><h2>平均でまとめると</h2>
+    <p class="sub"><span class="lvtag g">方法：平均プーリング</span><span class="lvtag">日常：クラスの平均点</span></p></div>
   </div>
-  <div class="why solo"><h4>Why look at other summary methods too?</h4>
+  <div class="why solo"><h4>なぜ別のまとめ方も見るのか</h4>
     <ol>
-      <li><b>Problem:</b> max pooling represents a whole region with a value that a single cell can spike.</li>
-      <li><b>Solution:</b> add up the four cells and divide by 4. This is average pooling.</li>
-      <li><b>Difference:</b> max is strong at "was it there or not," while average is strong at "how much overall."</li>
+      <li><b>問題:</b> 最大プーリングは一マスだけ突出していても、その値が区域全体を代表してしまいます。</li>
+      <li><b>解決:</b> 四マスを足して4で割ります。平均プーリングです。</li>
+      <li><b>違い:</b> 最大は「あったかなかったか」に強く、平均は「全体的にどれくらいか」に強いです。</li>
     </ol>
-    <p class="easy">Simply put, it's the difference between recording the top score as the class representative or the average score.</p>
+    <p class="easy">簡単に言うと、クラスの代表として最高点を出すか、平均点を出すかの違いです。</p>
   </div>
 <div class="talk" aria-label="実験前の会話">
-  <div class="line"><img data-who="robo" data-mood="calc" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>Averages are fair. All four cells go into the calculation!</p></div>
-  <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>The pattern is dark in just one cell. Press the two methods alternately.</p></div>
-  <div class="line"><img data-who="asst" data-mood="report" alt="" aria-hidden="true"><b style="color:var(--c-asst)">Assistant</b><p>The values from summarizing the same grid with the two methods are shown side by side.</p></div>
+  <div class="line"><img data-who="robo" data-mood="calc" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>平均のほうが公平だよね。四マス全部を計算に入れるんだから！</p></div>
+  <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>模様は一マスだけ濃く付いているよ。二つの方法を交互に押してみて。</p></div>
+  <div class="line"><img data-who="asst" data-mood="report" alt="" aria-hidden="true"><b style="color:var(--c-asst)">Assistant</b><p>同じ盤を二つの方法でまとめた値を並べて出しました。</p></div>
 </div>
 <section class="panel" id="p10">
-  <h3>Try it yourself — compare max and average</h3>
+  <h3>自分で試す — 最大と平均を比べる</h3>
   <div class="cwrap"><span class="stampd">説明用モデル · 実データではない</span><div class="mxrow" id="g10"></div></div>
     <div class="ctrl">
-      <div class="group" role="group" aria-label="Example"><span class="glabel">Grid</span><button class="bt" data-src="info" aria-pressed="true">Original diagram example</button><button class="bt" data-src="face" aria-pressed="false">Haru's find-the-dots map</button></div>
+      <div class="group" role="group" aria-label="Example"><span class="glabel">Grid</span><button class="bt" data-src="info" aria-pressed="true">本の例</button><button class="bt" data-src="face" aria-pressed="false">ハルの顔のリボンのマップ</button></div>
     </div>
   <section class="kpis" id="k10" aria-live="polite"></section>
   <div class="eq" id="eq10"></div>
   <div class="insight" id="ins10" aria-live="polite"></div>
 </section>
-  <div class="explain"><h4>Summary — what this chapter showed</h4>
+  <div class="explain"><h4>まとめ — この章で見たこと</h4>
     <ol>
-      <li>The averages for the original diagram's example are 3.75, 2.25, 1.75, 1.50. Check: (1 + 3 + 5 + 6) ÷ 4 = 3.75.</li>
-      <li>In Haru's find-the-dots map, the top score 3 remains 3 under max summary. Under average summary it gets diluted by surrounding 0s and shrinks.</li>
-      <li>In classification problems that care whether a pattern is "present," max pooling is often used. Averages have their uses too.</li>
+      <li>本の例の平均は3.75、2.25、1.75、1.50です。検算：(1 + 3 + 5 + 6) ÷ 4 = 3.75。</li>
+      <li>ハルのリボンのマップで最高点3は、最大まとめでは3のまま残ります。平均まとめでは周りの0と混ざって小さくなります。</li>
+      <li>模様が「ある」という信号を生かしたい分類問題では、最大プーリングをよく使います。平均にも使い道があります。</li>
     </ol>
-    <p class="lim"><b>Limit of this chapter:</b> which is better depends on the problem. The later chapters of this page use max pooling.</p>
+    <p class="lim"><b>この章の限界：</b>どちらが良いかは問題によって違います。このページの後の章は最大プーリングを使います。</p>
   </div>
 </div>
 </section>
@@ -1183,41 +1184,41 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
 <div class="wrap">
   <div class="lvhead">
     <div class="hexno">11<small>summary</small></div>
-    <div><h2>Less thrown off by a one-cell shift</h2>
-    <p class="sub"><span class="lvtag g">Method: robust to position change</span><span class="lvtag">Everyday: checking attendance by class section</span></p></div>
+    <div><h2>一マスずれても揺れにくい</h2>
+    <p class="sub"><span class="lvtag g">方法：位置の変化に強い</span><span class="lvtag">日常：区画ごとの出席確認</span></p></div>
   </div>
-  <div class="why solo"><h4>Why does this property matter?</h4>
+  <div class="why solo"><h4>なぜこの性質が大事なのか</h4>
     <ol>
-      <li><b>Problem:</b> the chapter 2 whole-picture comparison broke when shifted by even one cell.</li>
-      <li><b>The magnifier's part:</b> the same magnifier sweeps every position. Wherever the dots move, the top score 3 follows.</li>
-      <li><b>The summary's part:</b> if the signal moves within the same region, the summary result stays the same. Crossing a region boundary moves it to the neighboring cell.</li>
+      <li><b>問題：</b>2章のまるごと比較は、一マスずれただけで崩れました。</li>
+      <li><b>虫めがねの役割:</b> 同じ虫めがねがすべての場所を見て回ります。番がどこへ行っても、最高得点3はそのままついていきます。</li>
+      <li><b>要約の役割:</b> 信号が同じ区域の中で動くと、要約の結果は同じです。区域の境界をまたぐと、隣のマスへ移ります。</li>
     </ol>
-    <p class="easy">Simply put, it's attendance that only checks "is in class 3." Even if you swap seats inside the classroom, attendance stays the same.</p>
+    <p class="easy">簡単に言うと、「3組にいる」だけを確認する出席です。教室の中で席を替えても、出席は同じです。</p>
   </div>
 <div class="talk" aria-label="実験前の会話">
-  <div class="line"><img data-who="doc" data-mood="board" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>Shift the face and compare the find-the-dots map and the summary grid.</p></div>
-  <div class="line"><img data-who="robo" data-mood="wow" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>So now it never wobbles at all? Perfect!</p></div>
-  <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>Not never. Try shifting in different directions and look at "how many cells changed."</p></div>
+  <div class="line"><img data-who="doc" data-mood="board" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>顔を動かして、リボン探しのマップとまとめ盤を比べてみてください。</p></div>
+  <div class="line"><img data-who="robo" data-mood="wow" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>まとめれば、もう絶対に揺れないってことだよね。完璧だね！</p></div>
+  <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>絶対ではないよ。動かす向きを変えて「変わったマスの数」を見てみて。</p></div>
 </div>
 <section class="panel" id="p11">
-  <h3>Try it yourself — when the face moves, does the summary change?</h3>
+  <h3>自分で試す — 顔を動かすとまとめ盤は？</h3>
   <div class="cwrap"><span class="stampd">説明用モデル · 実データではない</span><div class="mxrow" id="g11"></div></div>
     <div class="ctrl">
 <div class="group" role="group" aria-label="顔を選ぶ"><span class="glabel">顔</span><button class="bt" data-face="0" aria-pressed="true">ハル</button><button class="bt" data-face="1" aria-pressed="false">シア</button><button class="bt" data-face="2" aria-pressed="false">モア</button></div>
-<div class="group" role="group" aria-label="Move position"><span class="glabel">Position</span><button class="bt" data-sh="0,0" aria-pressed="true">Center</button><button class="bt" data-sh="1,0" aria-pressed="false">One cell right</button><button class="bt" data-sh="-1,0" aria-pressed="false">One cell left</button><button class="bt" data-sh="0,1" aria-pressed="false">One cell down</button><button class="bt" data-sh="0,-1" aria-pressed="false">One cell up</button></div>
+<div class="group" role="group" aria-label="Move position"><span class="glabel">Position</span><button class="bt" data-sh="0,0" aria-pressed="true">Center</button><button class="bt" data-sh="1,0" aria-pressed="false">右に一マス</button><button class="bt" data-sh="-1,0" aria-pressed="false">左に一マス</button><button class="bt" data-sh="0,1" aria-pressed="false">下に一マス</button><button class="bt" data-sh="0,-1" aria-pressed="false">上に一マス</button></div>
     </div>
-    <p class="small muted">The top row is the centered face, the bottom row is the shifted face. The magnifier is find-the-dots and the summary is 2×2 max.</p>
+    <p class="small muted">上の行は真ん中の顔、下の行は動かした顔です。虫眼鏡はリボン探し、まとめは2×2の最大です。</p>
   <section class="kpis" id="k11" aria-live="polite"></section>
   <div class="eq" id="eq11"></div>
   <div class="insight" id="ins11" aria-live="polite"></div>
 </section>
-  <div class="explain"><h4>Summary — what this chapter showed</h4>
+  <div class="explain"><h4>まとめ — この章で見たこと</h4>
     <ol>
-      <li>Even when the face moves, the top find-the-dots score stays the same (Haru's is 3). The ability to find a pattern doesn't depend on position.</li>
-      <li>In the summary grid only some cells change. How many depends on the direction of the shift.</li>
-      <li>It doesn't become perfectly identical. Still, it falls apart less than whole-picture comparison. That difference is measured as accuracy in the showdown.</li>
+      <li>顔を動かしても、リボン探しの最高点は変わりません（ハルは3）。模様を探す力は位置に関係ありません。</li>
+      <li>要約版では一部のマスだけが変わります。変わるマスの数は、動かした向きによって違います。</li>
+      <li>完全に同じにはなりません。それでもまるごと比べるよりは崩れにくいです。その差は対決で正解率として測ります。</li>
     </ol>
-    <p class="lim"><b>Limit of this chapter:</b> a 2×2 summary absorbs small shifts of about one cell. Large shifts, rotations, or size changes need separate handling.</p>
+    <p class="lim"><b>この章の限界：</b>2×2のまとめが吸収できるのは、一マス前後の小さな動きです。大きく動かしたり、回したり、大きさを変えたりする場合は別に備える必要があります。</p>
   </div>
   <div class="quiz" data-quiz="r11"></div>
 </div>
@@ -1228,24 +1229,24 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
 <div class="wrap">
   <div class="lvhead">
     <div class="hexno">12<small>summary</small></div>
-    <div><h2>Stack several pattern maps</h2>
-    <p class="sub"><span class="lvtag g">Method: channels</span><span class="lvtag">Everyday: colored cellophane sheets</span></p></div>
+    <div><h2>模様マップを何枚も重ねる</h2>
+    <p class="sub"><span class="lvtag g">方法：チャンネル</span><span class="lvtag">日常：色ごとのセロファン</span></p></div>
   </div>
-  <div class="why solo"><h4>Why do we need several sheets?</h4>
+  <div class="why solo"><h4>なぜ何枚も必要なのか</h4>
     <ol>
-      <li><b>Problem:</b> as chapter 4 showed, one magnifier can't separate the three people.</li>
+      <li><b>問題：</b>4章で見たように、虫眼鏡一つでは三人を見分けられません。</li>
       <li><b>解き方:</b> 虫めがね3つで模様の地図を3枚作り、重ねて置きます。重ねた枚数が<span class="jt" data-t="채널">チャンネル</span>数Cです。</li>
-      <li><b>Notation:</b> written as (C, H, W). After the summary, this page is (3, 4, 4). Same as the original diagram's example.</li>
+      <li><b>書き方:</b> (C, H, W) の順に書きます。このページは要約後に (3, 4, 4) です。円グラフの例と同じです。</li>
     </ol>
-    <p class="easy">Simply put, it's like looking at the same landscape through red, green, and blue cellophane separately and stacking the three sheets.</p>
+    <p class="easy">簡単に言うと、同じ風景を赤・緑・青のセロファン越しに別々に見た三枚を重ねておくことです。</p>
   </div>
 <div class="talk" aria-label="実験前の会話">
-  <div class="line"><img data-who="doc" data-mood="board" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>The three summary grids from the three magnifiers are placed side by side. See how the three people differ.</p></div>
-  <div class="line"><img data-who="robo" data-mood="coin" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>With three sheets, if I use a hundred magnifiers I get a hundred sheets. More is better!</p></div>
-  <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>More sheets means more calculation too. First, change the face to see whether three sheets are enough to tell them apart.</p></div>
+  <div class="line"><img data-who="doc" data-mood="board" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>虫眼鏡三つのまとめ盤を並べました。三人がどう違うか見てください。</p></div>
+  <div class="line"><img data-who="robo" data-mood="coin" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>三枚なら虫眼鏡を百個使えば百枚だね。多いほど良いよね！</p></div>
+  <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>枚数の分だけ計算も増えます。まずは三枚で分かれるか、顔を変えてみてください。</p></div>
 </div>
 <section class="panel" id="p12">
-  <h3>Try it yourself — three summary sheets</h3>
+  <h3>自分で試す — まとめ盤の三枚</h3>
   <div class="cwrap"><span class="stampd">説明用モデル · 実データではない</span><div class="mxrow" id="g12"></div></div>
     <div class="ctrl">
 <div class="group" role="group" aria-label="顔を選ぶ"><span class="glabel">顔</span><button class="bt" data-face="0" aria-pressed="true">ハル</button><button class="bt" data-face="1" aria-pressed="false">シア</button><button class="bt" data-face="2" aria-pressed="false">モア</button></div>
@@ -1254,51 +1255,51 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
   <div class="eq" id="eq12"></div>
   <div class="insight" id="ins12" aria-live="polite"></div>
 </section>
-  <div class="explain"><h4>Summary — what this chapter showed</h4>
+  <div class="explain"><h4>まとめ — この章で見たこと</h4>
     <ol>
-      <li>Combined, the numbers are 3 × 4 × 4 = 48. Slightly fewer than the original 64, but now each cell records "was this pattern near here."</li>
-      <li>Haru's find-the-dots map is dark, Sena's vertical-line map is dark, and Moa's horizontal-line map is dark. Each sheet handles a different clue.</li>
-      <li>Real CNNs use tens to hundreds of sheets per layer. Deeper layers handle more complex patterns.</li>
+      <li>三枚を合わせると数字は3 × 4 × 4 = 48個です。最初の64個より少し減りましたが、今度は各マスに「この近くにこの模様があったか」が書かれています。</li>
+      <li>ハルは番の地図が、シアは縦すじの地図が、モアは横すじの地図が濃く出ています。枚ごとに担当する手がかりが違います。</li>
+      <li>実際のCNNは層ごとに数十から数百枚を使います。後ろの層ほど、より複雑な模様を担当します。</li>
     </ol>
-    <p class="lim"><b>Limit of this chapter:</b> for now the sheets are scattered across three separate grids. To score, we have to line them up into one row.</p>
+    <p class="lim"><b>この章の限界:</b> いまは盤が三枚に分かれています。点数を出すには一列にまとめる必要があります。</p>
   </div>
 </div>
 </section>
 
 
 <!-- ===== 구간 4 ===== -->
-<div class="wrap"><figure class="gscene " data-img="sc_stage13" role="img" aria-label="On the monitor, three summary sheets unroll into a single row of numbers, with Sena, the doctor, the assistant, and Moa standing by"><div class="gst"><img data-who="sia" data-mood="explain" class="opt" alt=""><img data-who="doc" data-mood="front" alt=""><div class="gmon"><canvas data-kind="line" width="128" height="72"></canvas></div><img data-who="asst" data-mood="report" alt=""><img data-who="moa" data-mood="smile" class="opt" alt=""></div><figcaption class="gcap"><b>Part 4 · The Relay Runners' Line-Up (chapters 13–14)</b><span>PIXEL LAB · STAGE — three unseen relatives line up holding numbered signs.</span></figcaption></figure></div>
+<div class="wrap"><figure class="gscene " data-img="sc_stage13" role="img" aria-label="モニターの盤三枚が数字の一列に広がり、シアと博士、助手、モアが立っています"><div class="gst"><img data-who="sia" data-mood="explain" class="opt" alt=""><img data-who="doc" data-mood="front" alt=""><div class="gmon"><canvas data-kind="line" width="128" height="72"></canvas></div><img data-who="asst" data-mood="report" alt=""><img data-who="moa" data-mood="smile" class="opt" alt=""></div><figcaption class="gcap"><b>第4部・伝達要員の並び方（13〜14章）</b><span>PIXEL LAB・STAGE — 未公開の仲間三人が数字の札を持って並びます。</span></figcaption></figure></div>
 <section class="level" id="r13">
 <div class="wrap">
   <div class="lvhead">
     <div class="hexno">13<small>line-up</small></div>
-    <div><h2>Unroll into one line — relay runners x₁, x₂, x₃</h2>
-    <p class="sub"><span class="lvtag g">Method: flatten</span><span class="lvtag">Everyday: take a number ticket and line up</span></p></div>
+    <div><h2>一列に広げる — 伝達要員 x₁, x₂, x₃</h2>
+    <p class="sub"><span class="lvtag g">方法：広げる</span><span class="lvtag">日常：番号札を引いて一列に並ぶ</span></p></div>
   </div>
   <div class="duo">
-    <div class="why"><h4>Why use this method</h4>
+    <div class="why"><h4>なぜこの方法を使うのか</h4>
       <ol>
-        <li><b>Problem:</b> the scoring layer only takes numbers in a single line. Yet right now we have three 4×4 sheets.</li>
+        <li><b>問題：</b>点数をつける層は数字を一列でしか受け取れません。でも今は4×4の盤が三枚あります。</li>
         <li><b>解き方:</b> 1枚目の1行目から順に読んで、一列に並べます。これが<span class="jt" data-t="펼치기">平坦化</span>です。</li>
-        <li><b>Naming:</b> we call them x₁, x₂, x₃ … in the order they line up. The small number is a ticket saying "which one in line."</li>
+        <li><b>名前の付け方:</b> 並べた順に x₁, x₂, x₃ … と呼びます。小さな数字は「何番目か」を示す番号札です。</li>
       </ol>
-      <p class="easy">Simply put, it's like taking students who sat in three classrooms and lining them up on the playground. The people stay the same; only the line changes.</p>
+      <p class="easy">簡単に言うと、三つの教室に座っていた生徒を運動場に一列に並べることです。人は同じで、並び方だけが変わります。</p>
     </div>
-    <div class="mathbox"><h4>The assistant, who struggles with math formulas, asks on our behalf</h4>
-<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p>There's an exponent attached to ℝ. I really don't get this one.</p></div>
-      <p class="school">In school math: the volume of a cuboid (width × height × depth = cell count)</p>
-      <div class="eqbig" aria-label="The flattened x is a row of C times H times W real numbers">x<sub>flat</sub> ∈ ℝ<sup>C·H·W</sup></div>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+<div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p>ℝに指数まで付いています。これは本当に分かりません。</p></div>
+      <p class="school">学校の数学で見ると：直方体の体積（縦×横×高さ＝マス数）</p>
+      <div class="eqbig" aria-label="広げたxは、実数Cかける H かける W 個からなる一列">x<sub>flat</sub> ∈ ℝ<sup>C·H·W</sup></div>
       <div class="tw"><table class="tb"><tr><th>Piece</th><th>Meaning</th></tr>
-        <tr><td>x<sub>flat</sub></td><td>The numbers after flattening, one line. "flat" means flat</td></tr>
-        <tr><td>∈ ℝ<sup>n</sup></td><td>Notation for "n numbers in a row." ℝ means real numbers</td></tr>
-        <tr><td>C·H·W</td><td>Number of sheets × height × width = total cell count</td></tr></table></div>
-      <div class="try"><b>Try it with numbers:</b> the original diagram's example is (3, 4, 4). 3 × 4 × 4 = 48 cells. This page's three summary sheets are also (3, 4, 4), so likewise 48 cells.</div>
-<div class="ask"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p>So it's just counting cells. The numbers don't change at all; only the line forms!</p></div>
+        <tr><td>x<sub>flat</sub></td><td>広げた後の数字の一列。flatは「平らな」</td></tr>
+        <tr><td>∈ ℝ<sup>n</sup></td><td>「数字n個が一列にある」という書き方。ℝは実数</td></tr>
+        <tr><td>C·H·W</td><td>枚数 × 高さ × 幅 ＝ 全マス数</td></tr></table></div>
+      <div class="try"><b>数字で一度やってみる:</b> 円グラフの例は (3, 4, 4) です。3 × 4 × 4 = 48マス。このページの要約版三枚も (3, 4, 4) なので、同じく48マスです。</div>
+<div class="ask"><img data-who="asst" data-mood="spark" alt="" aria-hidden="true"><p>マス数を数えればいいだけなんですね。数字は一つも変わらず、列だけができました！</p></div>
     </div>
   </div>
 <div class="talk" aria-label="実験前の会話">
-  <div class="line"><img data-who="doc" data-mood="board" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>I'll line up the three summary sheets in one row. The first three numbers are what the relay runners carry.</p></div>
-  <div class="line"><img data-who="robo" data-mood="coin" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>Forty-eight people in line? Then whoever's at the front matters most!</p></div>
+  <div class="line"><img data-who="doc" data-mood="board" alt="" aria-hidden="true"><b style="color:var(--c-doc)">博士</b><p>まとめ三枚を一列に並べます。先頭の三つの数字は伝達要員が持ち運びます。</p></div>
+  <div class="line"><img data-who="robo" data-mood="coin" alt="" aria-hidden="true"><b style="color:var(--c-robo)">アバボット</b><p>四十八人も並ぶの？じゃあ先頭がいちばん大事なんだね！</p></div>
   <div class="line"><img data-who="fly" data-mood="point" alt="" aria-hidden="true"><b style="color:var(--c-fly)">ショウジョウバエ</b><p>順番は番号札にすぎないよ。「展開」を押してみて。</p></div>
 </div>
 <section class="panel" id="p13">
@@ -1313,7 +1314,7 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
   <div class="eq" id="eq13"></div>
   <div class="insight" id="ins13" aria-live="polite"></div>
 </section>
-  <div class="explain"><h4>Summary — what this chapter showed</h4>
+  <div class="explain"><h4>まとめ — この章で見たこと</h4>
     <ol>
       <li>並べ替えても数字は変わりません。48個が x₁ から x₄₈ まで番号だけを受け取りました。</li>
       <li>x₁〜x₁₆は丸い地図、x₁₇〜x₃₂は縦すじの地図、x₃₃〜x₄₈は横すじの地図から来ています。</li>
@@ -1334,7 +1335,7 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
     <p class="sub"><span class="lvtag g">方法: 全結合層</span><span class="lvtag">日常: 科目別の重み付き点数</span></p></div>
   </div>
   <div class="duo">
-    <div class="why"><h4>Why use this method</h4>
+    <div class="why"><h4>なぜこの方法を使うのか</h4>
       <ol>
         <li><b>問題:</b> 数字を一列にしただけでは、まだ「誰か」の答えがありません。</li>
         <li><b>解き方:</b> 候補ごとに採点表を置きます。数字ごとに重みを掛けて足すと、その候補の点数になります。すべての数字がすべての候補とつながっているので<span class="jt" data-t="완전연결층">全結合層</span>と呼びます。</li>
@@ -1342,7 +1343,7 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
       </ol>
       <p class="easy">かんたんに言えば、国語・英語・数学の点数に学科ごとに違う重みをかけて合格点を出すようなものです。</p>
     </div>
-    <div class="mathbox"><h4>The assistant, who struggles with math formulas, asks on our behalf</h4>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
 <div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p>WとxをそのままくっつけてWxと書いていますが、文字同士を掛けるのですか？</p></div>
       <p class="school">中学数学で言えば：一次関数 y = ax + b（入力が複数の場合）</p>
       <div class="eqbig" aria-label="y は W 掛ける x 足す b">y = W x + b</div>
@@ -1379,7 +1380,7 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
   <div class="eq" id="eq14"></div>
   <div class="insight" id="ins14" aria-live="polite"></div>
 </section>
-  <div class="explain"><h4>Summary — what this chapter showed</h4>
+  <div class="explain"><h4>まとめ — この章で見たこと</h4>
     <ol>
       <li>ハルの手がかり (3, 2, 1) を入れると、点数はハル 2、シア −1、モア −1。</li>
       <li>モアの手がかり (3, 2, 3) は丸の手がかりが同じでも横すじの手がかりが大きいので、モア 1、ハル 0、シア −1 になります。</li>
@@ -1402,7 +1403,7 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
     <p class="sub"><span class="lvtag g">方法: ソフトマックス</span><span class="lvtag">日常: 持ち分の分配</span></p></div>
   </div>
   <div class="duo">
-    <div class="why"><h4>Why use this method</h4>
+    <div class="why"><h4>なぜこの方法を使うのか</h4>
       <ol>
         <li><b>問題:</b> 点数はマイナスにもなり、合計もばらばらです。「ハルである可能性は何％」とは言えません。</li>
         <li><b>そのまま割ってはいけない理由:</b> 点数を合計で割ると、マイナスの確率が出てしまうことがあります。</li>
@@ -1410,7 +1411,7 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
       </ol>
       <p class="easy">かんたんに言えば、三人の取り分を全体が100％になるように持ち分で分けることです。</p>
     </div>
-    <div class="mathbox"><h4>The assistant, who struggles with math formulas, asks on our behalf</h4>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
 <div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p>e って何ですか？分数の上にも下にもありますけど。</p></div>
       <p class="school">中学数学で言えば：指数関数 y = e<sup>x</sup> と割合（部分 ÷ 全体）</p>
       <div class="eqbig" aria-label="i番目の候補である確率は、e の z i 乗を、すべての候補の e の z j 乗の合計で割った値">P(i) = e<sup>z<sub>i</sub></sup> ÷ ( e<sup>z<sub>1</sub></sup> + e<sup>z<sub>2</sub></sup> + e<sup>z<sub>3</sub></sup> )</div>
@@ -1440,7 +1441,7 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
   <div class="eq" id="eq15"></div>
   <div class="insight" id="ins15" aria-live="polite"></div>
 </section>
-  <div class="explain"><h4>Summary — what this chapter showed</h4>
+  <div class="explain"><h4>まとめ — この章で見たこと</h4>
     <ol>
       <li>三つの確率は常に0と1の間にあり、合計すると1になります。</li>
       <li>点数が1違うと、割合は約2.7倍違います。点数が二倍でも確率が二倍になるわけではありません。</li>
@@ -1461,7 +1462,7 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
     <p class="sub"><span class="lvtag g">方法: 交差エントロピー損失</span><span class="lvtag">日常: 確信した分だけ受け取る罰点</span></p></div>
   </div>
   <div class="duo">
-    <div class="why"><h4>Why use this method</h4>
+    <div class="why"><h4>なぜこの方法を使うのか</h4>
       <ol>
         <li><b>問題:</b> 正解・不正解の二択で採点すると、「ぎりぎり正解」と「自信満々で正解」が同じになってしまいます。</li>
         <li><b>解き方:</b> 正解の人に与えた確率だけを見ます。その確率が低いほど罰点を大きくつけます。この罰点が<span class="jt" data-t="손실">損失</span>です。</li>
@@ -1469,7 +1470,7 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
       </ol>
       <p class="easy">かんたんに言えば、天気予報の採点です。「降水確率10％」と言ったのに雨が降ったら、大きく叱られます。</p>
     </div>
-    <div class="mathbox"><h4>The assistant, who struggles with math formulas, asks on our behalf</h4>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
 <div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p>前にマイナスがあって、log まで付いています。罰点はマイナスなんですか？</p></div>
       <p class="school">中学数学で言えば：対数関数 y = log x（0と1の間では負の値）</p>
       <div class="eqbig" aria-label="損失 L は、すべての候補について、正解表示 y i を予測確率の対数にかけたものを足し、その符号を反転したもの">L = − Σ<sub>i</sub> y<sub>i</sub> · log( ŷ<sub>i</sub> )</div>
@@ -1498,7 +1499,7 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
   <div class="eq" id="eq16"></div>
   <div class="insight" id="ins16" aria-live="polite"></div>
 </section>
-  <div class="explain"><h4>Summary — what this chapter showed</h4>
+  <div class="explain"><h4>まとめ — この章で見たこと</h4>
     <ol>
       <li>確率0.66なら罰点は約0.42です。0.99なら約0.01で、ほぼ0です。</li>
       <li>三人に3分の1ずつ与えると罰点は約1.10です。何もわからないときの基準線です。</li>
@@ -1518,7 +1519,7 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
     <p class="sub"><span class="lvtag g">方法: 勾配降下による学習</span><span class="lvtag">日常: シャワーの湯温合わせ</span></p></div>
   </div>
   <div class="duo">
-    <div class="why"><h4>Why use this method</h4>
+    <div class="why"><h4>なぜこの方法を使うのか</h4>
       <ol>
         <li><b>問題:</b> 14章の採点表の数字は人が決めました。顔が何万枚もあれば、手で決めることはできません。</li>
         <li><b>解決策:</b> 最初は採点表を0にしておきます。顔を見せて罰点を測ります。罰点が減る方向に数字を少しずつ動かします。これを繰り返します。</li>
@@ -1526,7 +1527,7 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
       </ol>
       <p class="easy">かんたんに言えば、シャワーのつまみを少し回して、お湯が熱ければ逆に少し回す、ということを繰り返すことです。</p>
     </div>
-    <div class="mathbox"><h4>The assistant, who struggles with math formulas, asks on our behalf</h4>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
 <div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p>矢印が式の中にあります。それに η という初めて見る文字もあります。</p></div>
       <p class="school">中学数学で言えば：微分（接線の傾き）</p>
       <div class="eqbig" aria-label="新しいつまみの値は、今の値から歩幅かける傾きを引いた値">w ← w − η × (罰点の傾き)</div>
@@ -1556,7 +1557,7 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
   <div class="eq" id="eq17"></div>
   <div class="insight" id="ins17" aria-live="polite"></div>
 </section>
-  <div class="explain"><h4>Summary — what this chapter showed</h4>
+  <div class="explain"><h4>まとめ — この章で見たこと</h4>
     <ol>
       <li>0歩では三つの確率がそれぞれ3分の1で、平均罰点は約1.10です。16章の「当てずっぽう」の基準線と同じです。</li>
       <li>10歩で平均罰点は約0.17まで下がり、真ん中のハルを82％でハルと答えます。</li>
@@ -1587,7 +1588,7 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
       </ol>
       <p class="easy">かんたんに言えば、音響ミキサーについているつまみを、列数×マス数で数えることです。</p>
     </div>
-    <div class="mathbox"><h4>The assistant, who struggles with math formulas, asks on our behalf</h4>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
 <div class="ask"><img data-who="asst" data-mood="shock" alt="" aria-hidden="true"><p>式が二つあります。それから「+1」はなぜいつも付くんですか？</p></div>
       <p class="school">中学数学で言えば：掛け算で個数を数える（縦 × 横）</p>
       <div class="eqbig" aria-label="虫眼鏡の層のつまみ数は、K h 掛ける K w 掛ける C in 足す 1 に C out をかけた値。点数の層は、n in 足す 1 に n out をかけた値">虫眼鏡の層 = (K<sub>h</sub> × K<sub>w</sub> × C<sub>in</sub> + 1) × C<sub>out</sub><br>点数の層 = (n<sub>in</sub> + 1) × n<sub>out</sub></div>
@@ -1623,7 +1624,7 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
   <div class="eq" id="eq18"></div>
   <div class="insight" id="ins18" aria-live="polite"></div>
 </section>
-  <div class="explain"><h4>Summary — what this chapter showed</h4>
+  <div class="explain"><h4>まとめ — この章で見たこと</h4>
     <ol>
       <li>このページではショウジョウバエのモデルが177個、アバボットの方式が195個です。大きな差ではありません。</li>
       <li>32×32のカラー写真はマスが 32 × 32 × 3 = 3,072個です。まるごと100個の点数層に入れると (3,072 + 1) × 100 = 307,300個になります。</li>
@@ -1661,7 +1662,7 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
   <div class="cwrap"><span class="stampd">説明用モデル · 実データではない</span><div class="mxrow" id="g19"></div></div>
     <div class="ctrl">
 <div class="group" role="group" aria-label="顔を選ぶ"><span class="glabel">顔</span><button class="bt" data-face="0" aria-pressed="true">ハル</button><button class="bt" data-face="1" aria-pressed="false">シア</button><button class="bt" data-face="2" aria-pressed="false">モア</button></div>
-<div class="group" role="group" aria-label="Move position"><span class="glabel">Position</span><button class="bt" data-sh="0,0" aria-pressed="true">Center</button><button class="bt" data-sh="1,0" aria-pressed="false">One cell right</button><button class="bt" data-sh="-1,0" aria-pressed="false">One cell left</button><button class="bt" data-sh="0,1" aria-pressed="false">One cell down</button><button class="bt" data-sh="0,-1" aria-pressed="false">One cell up</button></div>
+<div class="group" role="group" aria-label="Move position"><span class="glabel">Position</span><button class="bt" data-sh="0,0" aria-pressed="true">Center</button><button class="bt" data-sh="1,0" aria-pressed="false">右に一マス</button><button class="bt" data-sh="-1,0" aria-pressed="false">左に一マス</button><button class="bt" data-sh="0,1" aria-pressed="false">下に一マス</button><button class="bt" data-sh="0,-1" aria-pressed="false">上に一マス</button></div>
       <div class="group"><button class="bt" data-act="noise" aria-pressed="false">ノイズを混ぜる</button></div>
     </div>
     <div class="flow" id="f19" aria-live="polite"></div>
@@ -1669,7 +1670,7 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
   <div class="eq" id="eq19"></div>
   <div class="insight" id="ins19" aria-live="polite"></div>
 </section>
-  <div class="explain"><h4>Summary — what this chapter showed</h4>
+  <div class="explain"><h4>まとめ — この章で見たこと</h4>
     <ol>
       <li>真ん中にある三つの顔は、どれも99％以上で当てられます。</li>
       <li>ハルは右に一マスずらしても98％でハルと答えます。</li>
@@ -1717,7 +1718,7 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
   <div class="eq" id="eq20"></div>
   <div class="insight" id="ins20" aria-live="polite"></div>
 </section>
-  <div class="explain"><h4>Summary — what this chapter showed</h4>
+  <div class="explain"><h4>まとめ — この章で見たこと</h4>
     <ol>
       <li>ハルにヘアバンドを付けると、モア側の確率が63％で最も高くなります。顔の下半分は同じなのに答えが変わります。</li>
       <li>モアのヘアバンドとリボンを外すと、87％でハルと答えます。</li>
@@ -1915,7 +1916,7 @@ body.gloss-off .jt{border-bottom:0;cursor:auto}
 
 <script type="application/json" id="kg-raw">{"version": "1.0", "page": "cnn_face_game", "registry": "KG_00_registry (ahnboat_lab_explainer data, 2026-11 판) + 새 ID 58", "nodes": [{"id": "lab:question/how-cnn-recognizes-face", "type": "Question", "label": {"ko": "컴퓨터는 숫자 64칸만 보고 어떻게 누구 얼굴인지 맞히나", "en": "How does a computer tell whose face it is from 64 numbers?", "ja": "コンピュータは数字64マスだけを見て、どうやって誰の顔かを当てるのか"}, "page": "cnn_face_game", "anchor": "#start", "domain": ["ai"], "status": "known", "confidence": "low", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:question/face-or-hairstyle", "type": "Question", "label": {"ko": "모형이 배운 것은 얼굴인가 머리 무늬인가", "en": "Did the model learn faces or hairstyle patterns?", "ja": "モデルが学んだのは顔か、髪の模様か"}, "page": "cnn_face_game", "anchor": "#r20", "domain": ["ai"], "status": "known", "confidence": "low", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:question/learned-filters-effect", "type": "Question", "label": {"ko": "돋보기 숫자까지 학습하면 결과가 어떻게 달라지나", "en": "How do results change when filters are learned too?", "ja": "虫めがねの数字まで学習すると結果はどう変わるのか"}, "page": "cnn_face_game", "anchor": "#r17", "domain": ["ai"], "status": "known", "confidence": "low", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:question/beyond-one-pixel-shift", "type": "Question", "label": {"ko": "한 칸보다 큰 이동·회전·크기 변화에는 어떻게 대비하나", "en": "How to handle larger shifts, rotation and scale?", "ja": "1マスより大きい移動・回転・大きさの変化にはどう備えるのか"}, "page": "cnn_face_game", "anchor": "#r11", "domain": ["ai"], "status": "known", "confidence": "low", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:method/cnn", "type": "Method", "label": {"ko": "합성곱 신경망", "en": "Convolutional neural network", "ja": "畳み込みニューラルネットワーク"}, "page": "cnn_face_game", "anchor": "#map", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "작은 돋보기로 훑어 무늬를 찾고, 요약하고, 점수를 확률로 바꾸는 이미지 인식 신경망.", "ja": "小さな虫めがねで走査して模様を探し、要約し、点数を確率に変える画像認識ニューラルネットワーク。"}, "altLabel": {"ko": ["CNN"]}, "level": 3, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:method/template-matching", "type": "Method", "label": {"ko": "통째 비교(자리 그대로 비교)", "en": "Pixel-wise template matching", "ja": "そのまま比べる（位置どおりの比較）"}, "page": "cnn_face_game", "anchor": "#r2", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "저장한 판과 새 판을 같은 자리끼리 비교해 같은 칸 수를 세는 방법.", "ja": "保存した板と新しい板を同じ位置どうしで比べ、同じマスの数を数える方法。"}, "level": 1, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:method/cross-correlation", "type": "Method", "label": {"ko": "합성곱(교차 상관)", "en": "Convolution (cross-correlation)", "ja": "畳み込み（相互相関）"}, "page": "cnn_face_game", "anchor": "#r3", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "돋보기를 옮겨 가며 겹친 칸끼리 곱해서 더하는 계산. CNN 도구들은 돋보기를 뒤집지 않는다.", "ja": "虫めがねを動かしながら、重なったマス同士を掛けて足す計算。CNNのツールは虫めがねを裏返さない。"}, "altLabel": {"ko": ["합성곱", "convolution"]}, "level": 2, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:method/relu", "type": "Method", "label": {"ko": "ReLU", "en": "Rectified linear unit"}, "page": "cnn_face_game", "anchor": "#r8", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "0보다 작은 값을 0으로 바꾸는 규칙. f(x) = max(0, x).", "ja": "0より小さい値を0に変える規則。f(x) = max(0, x)。"}, "altLabel": {"ko": ["렐루"]}, "level": 2, "family": "activation", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:method/max-pooling", "type": "Method", "label": {"ko": "최대 풀링", "en": "Max pooling", "ja": "最大プーリング"}, "page": "cnn_face_game", "anchor": "#r9", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "구역마다 가장 큰 값 하나만 남기는 요약.", "ja": "区域ごとに一番大きい値を1つだけ残す要約。"}, "level": 2, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:method/average-pooling", "type": "Method", "label": {"ko": "평균 풀링", "en": "Average pooling", "ja": "平均プーリング"}, "page": "cnn_face_game", "anchor": "#r10", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "구역마다 평균을 남기는 요약.", "ja": "区域ごとに平均を残す要約。"}, "level": 2, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:method/flattening", "type": "Method", "label": {"ko": "펼치기", "en": "Flattening", "ja": "広げる"}, "page": "cnn_face_game", "anchor": "#r13", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "여러 장의 판을 숫자 한 줄로 세우는 것. 길이는 C × H × W.", "ja": "複数枚の板を数字1列に並べること。長さはC × H × W。"}, "level": 2, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:method/fully-connected-layer", "type": "Method", "label": {"ko": "완전연결층", "en": "Fully connected (dense) layer", "ja": "全結合層"}, "page": "cnn_face_game", "anchor": "#r14", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "모든 입력에 가중치를 곱해 더하는 층. y = Wx + b.", "ja": "すべての入力に重みを掛けて足す層。y = Wx + b。"}, "altLabel": {"ko": ["Dense", "FC"]}, "level": 2, "family": "nn-basics", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:method/softmax", "type": "Method", "label": {"ko": "소프트맥스", "en": "Softmax", "ja": "ソフトマックス"}, "page": "cnn_face_game", "anchor": "#r15", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "점수 여러 개를 합이 1인 확률로 바꾸는 계산.", "ja": "複数の点数を、合計が1の確率に変える計算。"}, "level": 2, "family": "nn-basics", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:method/gradient-descent", "type": "Method", "label": {"ko": "경사하강법", "en": "Gradient descent", "ja": "勾配降下法"}, "page": "cnn_face_game", "anchor": "#r17", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "벌점이 줄어드는 방향으로 손잡이를 조금씩 옮기는 학습 방법.", "ja": "罰点が減る方向へ、つまみを少しずつ動かす学習方法。"}, "level": 2, "family": "optimization", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:method/backpropagation", "type": "Method", "label": {"ko": "역전파", "en": "Backpropagation", "ja": "誤差逆伝播法"}, "page": "cnn_face_game", "anchor": "#r17", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "기울기를 뒤 층에서 앞 층으로 전하는 계산. 돋보기 숫자를 학습할 때 쓴다.", "ja": "勾配を後ろの層から前の層へ伝える計算。虫めがねの数字を学習するときに使う。"}, "level": 3, "family": "optimization", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:concept/pixel-grid", "type": "Concept", "label": {"ko": "숫자판(픽셀 격자)", "en": "Pixel grid", "ja": "数字板（ピクセルの格子）"}, "page": "cnn_face_game", "anchor": "#r1", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "사진을 칸으로 나누고 칸마다 밝기를 숫자로 적은 판. (H, W, C)로 크기를 적는다.", "ja": "写真をマスに分けて、マスごとの明るさを数字で書いた板。(H, W, C)で大きさを書く。"}, "altLabel": {"ko": ["픽셀"]}, "level": 1, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:concept/kernel-filter", "type": "Concept", "label": {"ko": "돋보기(필터·커널)", "en": "Filter (kernel)", "ja": "虫めがね（フィルタ・カーネル）"}, "page": "cnn_face_game", "anchor": "#r3", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "사진 위를 훑는 작은 숫자판. 숫자 배치가 찾는 무늬를 정한다.", "ja": "写真の上を走査する小さな数字板。数字の並びが探す模様を決める。"}, "altLabel": {"ko": ["필터", "커널"]}, "level": 2, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:concept/feature-map", "type": "Concept", "label": {"ko": "무늬 지도(특징 맵)", "en": "Feature map", "ja": "模様地図（特徴マップ）"}, "page": "cnn_face_game", "anchor": "#r3", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "돋보기가 자리마다 매긴 점수를 모은 판.", "ja": "虫めがねが位置ごとにつけた点数を集めた板。"}, "altLabel": {"ko": ["특징 맵"]}, "level": 2, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:concept/conv-output-size", "type": "Concept", "label": {"ko": "출력 크기 공식", "en": "Convolution output size", "ja": "出力サイズの公式"}, "page": "cnn_face_game", "anchor": "#r5", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "⌊(H + 2P − K) ÷ S⌋ + 1. 돋보기가 설 수 있는 자리 수.", "ja": "⌊(H + 2P − K) ÷ S⌋ + 1。虫めがねが立てる位置の数。"}, "level": 2, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:concept/padding", "type": "Concept", "label": {"ko": "패딩(덧대기)", "en": "Padding", "ja": "パディング（縁取り）"}, "page": "cnn_face_game", "anchor": "#r6", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "입력 둘레에 0을 덧대는 것.", "ja": "入力の周りに0を足すこと。"}, "level": 2, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:concept/stride", "type": "Concept", "label": {"ko": "스트라이드(건너뛰기)", "en": "Stride", "ja": "ストライド（飛ばし幅）"}, "page": "cnn_face_game", "anchor": "#r7", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "돋보기가 한 번에 건너뛰는 칸 수.", "ja": "虫めがねが一度に飛ばすマス数。"}, "level": 2, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:concept/translation-tolerance", "type": "Concept", "label": {"ko": "자리 변화에 견디기", "en": "Tolerance to small translations", "ja": "位置の変化に耐える"}, "page": "cnn_face_game", "anchor": "#r11", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "같은 돋보기를 모든 자리에 쓰고 구역으로 요약하기 때문에 작은 밀림에 덜 흔들리는 성질.", "ja": "同じ虫めがねをすべての位置で使い、区域ごとに要約するため、小さなずれに揺らぎにくい性質。"}, "level": 3, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:concept/channel", "type": "Concept", "label": {"ko": "채널", "en": "Channel", "ja": "チャネル"}, "page": "cnn_face_game", "anchor": "#r12", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "포개 놓은 판의 장 수. 돋보기 개수만큼 무늬 지도가 생긴다.", "ja": "重ねた板の枚数。虫めがねの数だけ模様地図ができる。"}, "level": 2, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:concept/logit", "type": "Concept", "label": {"ko": "로짓", "en": "Logit", "ja": "ロジット"}, "page": "cnn_face_game", "anchor": "#r15", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "확률로 바꾸기 전의 점수.", "ja": "確率に変える前の点数。"}, "level": 2, "family": "nn-basics", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:concept/cross-entropy-loss", "type": "Concept", "label": {"ko": "손실(교차 엔트로피)", "en": "Cross-entropy loss", "ja": "損失（交差エントロピー）"}, "page": "cnn_face_game", "anchor": "#r16", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "정답에 준 확률이 낮을수록 커지는 벌점. L = −Σ y log ŷ.", "ja": "正解に与えた確率が低いほど大きくなる罰点。L = −Σ y log ŷ。"}, "level": 2, "family": "nn-basics", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:concept/parameter-count", "type": "Concept", "label": {"ko": "파라미터 수", "en": "Parameter count", "ja": "パラメータ数"}, "page": "cnn_face_game", "anchor": "#r18", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "학습으로 바뀌는 숫자의 개수. 합성곱 층 (Kh·Kw·Cin + 1)·Cout, 완전연결층 (nin + 1)·nout.", "ja": "学習で変わる数字の個数。畳み込み層 (Kh·Kw·Cin + 1)·Cout、全結合層 (nin + 1)·nout。"}, "altLabel": {"ko": ["조절 손잡이"]}, "level": 2, "family": "nn-basics", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:concept/weight-sharing", "type": "Concept", "label": {"ko": "가중치 공유", "en": "Weight sharing", "ja": "重みの共有"}, "page": "cnn_face_game", "anchor": "#r18", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "같은 돋보기를 모든 자리에 쓰는 것. 사진이 커져도 돋보기의 손잡이 수는 늘지 않는다.", "ja": "同じ虫めがねをすべての位置で使うこと。写真が大きくなっても虫めがねのつまみの数は増えない。"}, "level": 3, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:task/image-classification", "type": "Task", "label": {"ko": "이미지 분류", "en": "Image classification", "ja": "画像分類"}, "page": "cnn_face_game", "anchor": "#start", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "사진 한 장이 정해진 후보 중 무엇인지 고르는 문제.", "ja": "写真1枚が、決められた候補のどれかを選ぶ問題。"}, "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:task/object-detection", "type": "Task", "label": {"ko": "객체 탐지", "en": "Object detection", "ja": "物体検出"}, "page": "cnn_face_game", "anchor": "#uses", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "한 사진 속 여러 물체를 찾아 상자와 이름표를 붙이는 문제.", "ja": "1枚の写真の中の複数の物体を探し、枠と名札をつける問題。"}, "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:task/image-segmentation", "type": "Task", "label": {"ko": "이미지 분할", "en": "Image segmentation", "ja": "画像セグメンテーション"}, "page": "cnn_face_game", "anchor": "#uses", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "칸(픽셀)마다 무엇인지 답하는 문제. 종류별로 칠하면 의미 분할, 물체 하나하나를 따로 칠하면 개체 분할.", "ja": "マス（ピクセル）ごとに何かを答える問題。種類ごとに塗ればセマンティック、物体1つずつ別に塗ればインスタンスセグメンテーション。"}, "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:method/transfer-learning", "type": "Method", "label": {"ko": "전이 학습", "en": "Transfer learning", "ja": "転移学習"}, "page": "cnn_face_game", "anchor": "#uses", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "큰 데이터로 미리 배운 모형을 가져와 새 과제에 맞게 일부만 다시 배우는 방법. 돋보기를 고정하고 뒤에 분류기만 붙이면 특징 추출.", "ja": "大量のデータで先に学習したモデルを持ってきて、新しい課題に合わせて一部だけ学び直す方法。虫めがねを固定し、後ろに分類器だけ付ければ特徴抽出。"}, "altLabel": {"ko": ["특징 추출", "fine-tuning"]}, "level": 3, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:metric/validation-accuracy-shifted", "type": "Metric", "label": {"ko": "한 칸 밀린 얼굴 정확도", "en": "Accuracy on one-pixel-shifted faces", "ja": "1マスずれた顔の正解率"}, "page": "cnn_face_game", "anchor": "#duel", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "연습 때 보지 못한, 한 칸 밀린 얼굴 120장에서 맞힌 비율. 이 페이지의 대결 판정 기준.", "ja": "練習で見ていない、1マスずれた顔120枚で当てた割合。このページの対決の判定基準。"}, "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:dataset/toy-dot-faces", "type": "Dataset", "label": {"ko": "8×8 도트 얼굴 장난감 데이터", "en": "Toy 8×8 dot-face data", "ja": "8×8ドット顔のおもちゃデータ"}, "page": "cnn_face_game", "anchor": "#r1", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "하루·시아·모아의 머리 모양만 다르게 그린 도식에 잡음을 섞은 설명용 데이터.", "ja": "ハル・シア・モアの髪型だけを変えて描いた図式にノイズを混ぜた、説明用のデータ。"}, "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:limitation/position-bound", "type": "Limitation", "label": {"ko": "자리가 바뀌면 깨진다", "en": "Breaks when position changes", "ja": "位置が変わると崩れる"}, "page": "cnn_face_game", "anchor": "#r2", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "통째 비교는 같은 무늬라도 한 칸 밀리면 점수가 무너진다.", "ja": "そのまま比べる方法は、同じ模様でも1マスずれると点数が崩れる。"}, "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:limitation/shrinking-map", "type": "Limitation", "label": {"ko": "훑을수록 지도가 줄어든다", "en": "Feature map shrinks", "ja": "走査するほど地図が小さくなる"}, "page": "cnn_face_game", "anchor": "#r5", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "덧대지 않으면 훑을 때마다 가장자리만큼 출력이 줄어든다.", "ja": "縁取りしないと、走査するたびに縁の分だけ出力が小さくなる。"}, "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:limitation/stride-skips", "type": "Limitation", "label": {"ko": "건너뛰면 놓치는 자리가 생긴다", "en": "Stride may skip the best match", "ja": "飛ばすと見落とす位置ができる"}, "page": "cnn_face_game", "anchor": "#r7", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "건너뛰다가 무늬가 딱 맞는 자리를 지나칠 수 있다.", "ja": "飛ばしながら進むと、模様がぴったり合う位置を通り過ぎることがある。"}, "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:limitation/pooling-loses-position", "type": "Limitation", "label": {"ko": "구역 안의 위치가 지워진다", "en": "Pooling discards position within window", "ja": "区域の中の位置が消える"}, "page": "cnn_face_game", "anchor": "#r9", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "풀링은 구역 안에서 큰 값이 어디 있었는지 버린다.", "ja": "プーリングは区域の中で大きい値がどこにあったかを捨てる。"}, "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:limitation/learns-only-seen-patterns", "type": "Limitation", "label": {"ko": "배운 무늬 밖은 틀린다", "en": "Fails outside trained patterns", "ja": "モデルは練習データで候補を見分けるのに役立った模様だけを覚える。ヘアバンドを変えるだけで答えが変わる。"}, "page": "cnn_face_game", "anchor": "#r20", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "모형은 연습 데이터에서 후보를 가르는 데 쓸모 있던 무늬만 배운다. 머리띠만 바꿔도 답이 바뀐다.", "ja": "モデルは練習データで候補を分けるのに役立った模様だけを学ぶ。ヘアバンドを変えるだけで答えが変わる。"}, "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:analogy/stencil-filter", "type": "Analogy", "label": {"ko": "스텐실 본 ↔ 필터", "en": "Stencil ↔ filter", "ja": "型紙 ↔ フィルタ"}, "page": "cnn_face_game", "anchor": "#r3", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "본을 대 보며 무늬가 맞는 자리를 찾는다.", "ja": "型紙を当てて、模様が合う位置を探す。"}, "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:analogy/class-top-score-pooling", "type": "Analogy", "label": {"ko": "반별 최고 점수 ↔ 최대 풀링", "en": "Top score per class ↔ max pooling", "ja": "クラスごとの最高点 ↔ 最大プーリング"}, "page": "cnn_face_game", "anchor": "#r9", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "반마다 최고 점수 하나만 적어 낸다.", "ja": "クラスごとに最高点1つだけを書いて出す。"}, "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:analogy/weighted-grades-dense", "type": "Analogy", "label": {"ko": "과목별 가중 점수 ↔ 완전연결층", "en": "Weighted grades ↔ dense layer", "ja": "科目ごとの重み付き点数 ↔ 全結合層"}, "page": "cnn_face_game", "anchor": "#r14", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "과목 점수에 가중치를 곱해 더한다.", "ja": "科目の点数に重みを掛けて足す。"}, "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:analogy/shower-knob-gradient-descent", "type": "Analogy", "label": {"ko": "샤워기 손잡이 ↔ 경사하강법", "en": "Shower knob ↔ gradient descent", "ja": "シャワーのつまみ ↔ 勾配降下法"}, "page": "cnn_face_game", "anchor": "#r17", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "조금 돌려 보고 반대로 조금 돌리기를 되풀이한다.", "ja": "少し回してみて、反対に少し回すことを繰り返す。"}, "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:sim/sim-conv-step", "type": "Simulation", "label": {"ko": "한 자리씩 곱해서 더하기", "en": "Step-by-step convolution", "ja": "1マスずつ掛けて足す"}, "page": "cnn_face_game", "anchor": "#r3", "domain": ["ai"], "status": "known", "confidence": "high", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:sim/sim-output-size", "type": "Simulation", "label": {"ko": "출력 크기 계산기", "en": "Output size calculator", "ja": "出力サイズの計算機"}, "page": "cnn_face_game", "anchor": "#r5", "domain": ["ai"], "status": "known", "confidence": "high", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:sim/sim-pooling", "type": "Simulation", "label": {"ko": "구역마다 하나씩 고르기", "en": "Step-by-step pooling", "ja": "区域ごとに1つ選ぶ"}, "page": "cnn_face_game", "anchor": "#r9", "domain": ["ai"], "status": "known", "confidence": "high", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:sim/sim-pipeline", "type": "Simulation", "label": {"ko": "얼굴 한 장이 확률이 되기까지", "en": "End-to-end pipeline", "ja": "顔1枚が確率になるまで"}, "page": "cnn_face_game", "anchor": "#r19", "domain": ["ai"], "status": "known", "confidence": "high", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:sim/sim-duel", "type": "Simulation", "label": {"ko": "가운데만 배우고 밀린 얼굴 맞히기", "en": "Duel: train centered, test shifted", "ja": "中心だけを学んで、ずれた顔を当てる"}, "page": "cnn_face_game", "anchor": "#duel", "domain": ["ai"], "status": "known", "confidence": "high", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:claim/conv-is-cross-correlation", "type": "Claim", "label": {"ko": "대부분의 CNN 라이브러리는 커널을 뒤집지 않는 교차 상관을 합성곱이라 부르며 쓴다", "en": "Most CNN libraries implement cross-correlation and call it convolution", "ja": "ほとんどのCNNライブラリは、カーネルを裏返さない相互相関を畳み込みと呼んで使っている"}, "page": "cnn_face_game", "anchor": "#r3", "domain": ["ai"], "status": "known", "confidence": "high", "evidence": ["F01"], "source": [{"cite": "goodfellow2016deep", "loc": "9.1절"}, {"cite": "mltut-cnn-formulas", "loc": "① 주석"}], "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:claim/output-size-formula", "type": "Claim", "label": {"ko": "패딩 P, 스트라이드 S일 때 출력 한 변은 ⌊(H + 2P − K)/S⌋ + 1 (팽창 1, 양쪽 같은 패딩)", "en": "Output size is floor((H + 2P − K)/S) + 1 for dilation 1 and symmetric padding", "ja": "パディングP、ストライドSのとき、出力の一辺は⌊(H + 2P − K)/S⌋ + 1（膨張1、両側同じパディング）"}, "page": "cnn_face_game", "anchor": "#r5", "domain": ["ai"], "status": "known", "confidence": "high", "evidence": ["F02"], "source": [{"cite": "dumoulin2016guide", "loc": "관계식 6"}, {"cite": "mltut-cnn-formulas", "loc": "②"}], "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:claim/lenet-conv-subsampling", "type": "Claim", "label": {"ko": "합성곱과 부분 표본화(풀링)를 번갈아 쌓은 신경망이 손글씨 숫자 인식에 쓰였다", "en": "Networks alternating convolution and subsampling were applied to handwritten digit recognition", "ja": "畳み込みとサブサンプリング（プーリング）を交互に積んだニューラルネットワークが、手書き数字認識に使われた"}, "page": "cnn_face_game", "anchor": "#map", "domain": ["ai"], "status": "known", "confidence": "high", "evidence": ["F03"], "source": [{"cite": "lecun1998gradient", "loc": "II절"}], "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:work/mltut-cnn-formulas", "type": "Work", "label": {"ko": "CNN 공식 인포그래픽 (ML Tut)", "en": "Convolutional Neural Network (CNN) Formulas infographic", "ja": "CNN公式インフォグラフィック（ML Tut）"}, "page": "cnn_face_game", "anchor": "#ref", "domain": ["ai"], "status": "known", "confidence": "high", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:work/lecun1998gradient", "type": "Work", "label": {"ko": "LeCun 외 (1998)", "en": "LeCun et al. (1998)", "ja": "LeCun 他（1998）"}, "page": "cnn_face_game", "anchor": "#ref", "domain": ["ai"], "status": "known", "confidence": "high", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:work/goodfellow2016deep", "type": "Work", "label": {"ko": "Goodfellow 외 (2016) 『Deep Learning』", "en": "Goodfellow et al. (2016) Deep Learning", "ja": "Goodfellow 他（2016）『Deep Learning』"}, "page": "cnn_face_game", "anchor": "#ref", "domain": ["ai"], "status": "known", "confidence": "high", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:method/lenet-5", "type": "Method", "label": {"ko": "LeNet-5", "en": "LeNet-5"}, "page": "cnn_face_game", "anchor": "#atlas", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "1998년의 초기 CNN. 합성곱 층과 요약 층을 번갈아 두 번 쌓아 손글씨 숫자를 읽었다.", "ja": "1998年の初期CNN。畳み込み層と要約層を交互に2回積み、手書き数字を読んだ。"}, "level": 3, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:method/alexnet", "type": "Method", "label": {"ko": "AlexNet", "en": "AlexNet"}, "page": "cnn_face_game", "anchor": "#atlas", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "2012년 ImageNet 대회에서 우승한 깊은 CNN. ReLU와 GPU 학습을 썼다.", "ja": "2012年のImageNetコンテストで優勝した深いCNN。ReLUとGPU学習を使った。"}, "level": 3, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:method/vgg", "type": "Method", "label": {"ko": "VGG", "en": "VGG"}, "page": "cnn_face_game", "anchor": "#atlas", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "3×3 필터만으로 16~19층까지 쌓은 CNN.", "ja": "3×3フィルタだけで16〜19層まで積んだCNN。"}, "level": 3, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:method/resnet", "type": "Method", "label": {"ko": "ResNet", "en": "ResNet"}, "page": "cnn_face_game", "anchor": "#atlas", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "건너뛰는 연결을 넣어 50~152층까지 쌓은 CNN.", "ja": "飛び越す結線を入れて50〜152層まで積んだCNN。"}, "level": 3, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:concept/skip-connection", "type": "Concept", "label": {"ko": "건너뛰는 연결", "en": "Skip (residual) connection", "ja": "飛び越す結線"}, "page": "cnn_face_game", "anchor": "#atlas", "domain": ["ai"], "status": "known", "confidence": "high", "definition": {"ko": "몇 층의 결과 F(x)에 입력 x를 그대로 더해 내보내는 지름길. 출력 = F(x) + x.", "ja": "数層の結果F(x)に入力xをそのまま足して出す近道。出力 = F(x) + x。"}, "altLabel": {"ko": ["잔차 연결"]}, "level": 3, "family": "vision", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:work/krizhevsky2012imagenet", "type": "Work", "label": {"ko": "Krizhevsky 외 (2012)", "en": "Krizhevsky et al. (2012)", "ja": "Krizhevsky 他（2012）"}, "page": "cnn_face_game", "anchor": "#ref", "domain": ["ai"], "status": "known", "confidence": "high", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:work/simonyan2014very", "type": "Work", "label": {"ko": "Simonyan·Zisserman (2014)", "en": "Simonyan & Zisserman (2014)"}, "page": "cnn_face_game", "anchor": "#ref", "domain": ["ai"], "status": "known", "confidence": "high", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:work/he2016deep", "type": "Work", "label": {"ko": "He 외 (2016)", "en": "He et al. (2016)", "ja": "He 他（2016）"}, "page": "cnn_face_game", "anchor": "#ref", "domain": ["ai"], "status": "known", "confidence": "high", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:work/cnn-notes-ch7-8", "type": "Work", "label": {"ko": "CNN 노트 도표 7·8장", "en": "CNN notes infographic, ch. 7–8", "ja": "CNNノート図表 7・8章"}, "page": "cnn_face_game", "anchor": "#ref", "domain": ["ai"], "status": "known", "confidence": "high", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}, {"id": "lab:work/dumoulin2016guide", "type": "Work", "label": {"ko": "Dumoulin·Visin (2016)", "en": "Dumoulin & Visin (2016)"}, "page": "cnn_face_game", "anchor": "#ref", "domain": ["ai"], "status": "known", "confidence": "high", "match": [{"scheme": "wikidata", "id": "", "rel": "closeMatch", "verified": false}]}], "edges": [{"s": "lab:method/template-matching", "p": "lab:hasLimitation", "o": "lab:limitation/position-bound", "anchor": "#r2", "confidence": "high"}, {"s": "lab:limitation/position-bound", "p": "lab:addressedBy", "o": "lab:method/cross-correlation", "anchor": "#r3", "confidence": "high"}, {"s": "lab:method/cross-correlation", "p": "lab:hasLimitation", "o": "lab:limitation/shrinking-map", "anchor": "#r5", "confidence": "high"}, {"s": "lab:limitation/shrinking-map", "p": "lab:addressedBy", "o": "lab:concept/padding", "anchor": "#r6", "confidence": "high"}, {"s": "lab:concept/stride", "p": "lab:hasLimitation", "o": "lab:limitation/stride-skips", "anchor": "#r7", "confidence": "high"}, {"s": "lab:limitation/stride-skips", "p": "lab:addressedBy", "o": "lab:method/max-pooling", "anchor": "#r9", "confidence": "high"}, {"s": "lab:method/max-pooling", "p": "lab:hasLimitation", "o": "lab:limitation/pooling-loses-position", "anchor": "#r9", "confidence": "high"}, {"s": "lab:method/cnn", "p": "lab:hasLimitation", "o": "lab:limitation/learns-only-seen-patterns", "anchor": "#r20", "confidence": "high"}, {"s": "lab:concept/pixel-grid", "p": "lab:prerequisiteOf", "o": "lab:method/template-matching", "anchor": "#r2", "confidence": "high"}, {"s": "lab:concept/pixel-grid", "p": "lab:prerequisiteOf", "o": "lab:method/cross-correlation", "anchor": "#r3", "confidence": "high"}, {"s": "lab:method/cross-correlation", "p": "lab:prerequisiteOf", "o": "lab:concept/conv-output-size", "anchor": "#r5", "confidence": "high"}, {"s": "lab:concept/conv-output-size", "p": "lab:prerequisiteOf", "o": "lab:concept/padding", "anchor": "#r6", "confidence": "high"}, {"s": "lab:concept/conv-output-size", "p": "lab:prerequisiteOf", "o": "lab:concept/stride", "anchor": "#r7", "confidence": "high"}, {"s": "lab:method/cross-correlation", "p": "lab:prerequisiteOf", "o": "lab:method/relu", "anchor": "#r8", "confidence": "high"}, {"s": "lab:method/relu", "p": "lab:prerequisiteOf", "o": "lab:method/max-pooling", "anchor": "#r9", "confidence": "high"}, {"s": "lab:method/max-pooling", "p": "lab:prerequisiteOf", "o": "lab:concept/channel", "anchor": "#r12", "confidence": "high"}, {"s": "lab:concept/channel", "p": "lab:prerequisiteOf", "o": "lab:method/flattening", "anchor": "#r13", "confidence": "high"}, {"s": "lab:method/flattening", "p": "lab:prerequisiteOf", "o": "lab:method/fully-connected-layer", "anchor": "#r14", "confidence": "high"}, {"s": "lab:method/fully-connected-layer", "p": "lab:prerequisiteOf", "o": "lab:method/softmax", "anchor": "#r15", "confidence": "high"}, {"s": "lab:method/softmax", "p": "lab:prerequisiteOf", "o": "lab:concept/cross-entropy-loss", "anchor": "#r16", "confidence": "high"}, {"s": "lab:concept/cross-entropy-loss", "p": "lab:prerequisiteOf", "o": "lab:method/gradient-descent", "anchor": "#r17", "confidence": "high"}, {"s": "lab:method/gradient-descent", "p": "lab:prerequisiteOf", "o": "lab:method/backpropagation", "anchor": "#r17", "confidence": "high"}, {"s": "lab:method/fully-connected-layer", "p": "lab:prerequisiteOf", "o": "lab:concept/parameter-count", "anchor": "#r18", "confidence": "high"}, {"s": "lab:method/cross-correlation", "p": "lab:partOf", "o": "lab:method/cnn", "anchor": "#map", "confidence": "high"}, {"s": "lab:method/relu", "p": "lab:partOf", "o": "lab:method/cnn", "anchor": "#map", "confidence": "high"}, {"s": "lab:method/max-pooling", "p": "lab:partOf", "o": "lab:method/cnn", "anchor": "#map", "confidence": "high"}, {"s": "lab:method/flattening", "p": "lab:partOf", "o": "lab:method/cnn", "anchor": "#map", "confidence": "high"}, {"s": "lab:method/fully-connected-layer", "p": "lab:partOf", "o": "lab:method/cnn", "anchor": "#map", "confidence": "high"}, {"s": "lab:method/softmax", "p": "lab:partOf", "o": "lab:method/cnn", "anchor": "#map", "confidence": "high"}, {"s": "lab:concept/kernel-filter", "p": "lab:partOf", "o": "lab:method/cross-correlation", "anchor": "#r3", "confidence": "high"}, {"s": "lab:concept/feature-map", "p": "lab:partOf", "o": "lab:method/cross-correlation", "anchor": "#r3", "confidence": "high"}, {"s": "lab:concept/logit", "p": "lab:partOf", "o": "lab:method/softmax", "anchor": "#r15", "confidence": "high"}, {"s": "lab:method/average-pooling", "p": "lab:contrastsWith", "o": "lab:method/max-pooling", "anchor": "#r10", "confidence": "high"}, {"s": "lab:method/template-matching", "p": "lab:contrastsWith", "o": "lab:method/cnn", "anchor": "#duel", "confidence": "high"}, {"s": "lab:concept/weight-sharing", "p": "lab:broader", "o": "lab:concept/parameter-count", "anchor": "#r18", "confidence": "high"}, {"s": "lab:concept/translation-tolerance", "p": "lab:relatedTo", "o": "lab:concept/weight-sharing", "anchor": "#r11", "confidence": "high"}, {"s": "lab:concept/translation-tolerance", "p": "lab:relatedTo", "o": "lab:method/max-pooling", "anchor": "#r11", "confidence": "high"}, {"s": "lab:method/cnn", "p": "lab:solves", "o": "lab:task/image-classification", "anchor": "#start", "confidence": "high"}, {"s": "lab:method/cnn", "p": "lab:evaluatedBy", "o": "lab:metric/validation-accuracy-shifted", "anchor": "#duel", "confidence": "high"}, {"s": "lab:method/template-matching", "p": "lab:evaluatedBy", "o": "lab:metric/validation-accuracy-shifted", "anchor": "#duel", "confidence": "high"}, {"s": "lab:method/cnn", "p": "lab:evaluatedOn", "o": "lab:dataset/toy-dot-faces", "anchor": "#duel", "confidence": "high"}, {"s": "lab:method/template-matching", "p": "lab:evaluatedOn", "o": "lab:dataset/toy-dot-faces", "anchor": "#duel", "confidence": "high"}, {"s": "lab:analogy/stencil-filter", "p": "lab:analogyOf", "o": "lab:concept/kernel-filter", "anchor": "#r3", "confidence": "high"}, {"s": "lab:analogy/class-top-score-pooling", "p": "lab:analogyOf", "o": "lab:method/max-pooling", "anchor": "#r9", "confidence": "high"}, {"s": "lab:analogy/weighted-grades-dense", "p": "lab:analogyOf", "o": "lab:method/fully-connected-layer", "anchor": "#r14", "confidence": "high"}, {"s": "lab:analogy/shower-knob-gradient-descent", "p": "lab:analogyOf", "o": "lab:method/gradient-descent", "anchor": "#r17", "confidence": "high"}, {"s": "lab:method/cross-correlation", "p": "lab:demonstratedBy", "o": "lab:sim/sim-conv-step", "anchor": "#r3", "confidence": "high"}, {"s": "lab:concept/conv-output-size", "p": "lab:demonstratedBy", "o": "lab:sim/sim-output-size", "anchor": "#r5", "confidence": "high"}, {"s": "lab:method/max-pooling", "p": "lab:demonstratedBy", "o": "lab:sim/sim-pooling", "anchor": "#r9", "confidence": "high"}, {"s": "lab:method/cnn", "p": "lab:demonstratedBy", "o": "lab:sim/sim-pipeline", "anchor": "#r19", "confidence": "high"}, {"s": "lab:concept/translation-tolerance", "p": "lab:demonstratedBy", "o": "lab:sim/sim-duel", "anchor": "#duel", "confidence": "high"}, {"s": "lab:limitation/learns-only-seen-patterns", "p": "lab:raises", "o": "lab:question/face-or-hairstyle", "anchor": "#r20", "confidence": "high"}, {"s": "lab:method/gradient-descent", "p": "lab:raises", "o": "lab:question/learned-filters-effect", "anchor": "#r17", "confidence": "high"}, {"s": "lab:concept/translation-tolerance", "p": "lab:raises", "o": "lab:question/beyond-one-pixel-shift", "anchor": "#r11", "confidence": "high"}, {"s": "lab:task/image-classification", "p": "lab:raises", "o": "lab:question/how-cnn-recognizes-face", "anchor": "#start", "confidence": "high"}, {"s": "lab:claim/conv-is-cross-correlation", "p": "lab:supports", "o": "lab:method/cross-correlation", "anchor": "#r3", "confidence": "high"}, {"s": "lab:claim/output-size-formula", "p": "lab:supports", "o": "lab:concept/conv-output-size", "anchor": "#r5", "confidence": "high"}, {"s": "lab:claim/lenet-conv-subsampling", "p": "lab:supports", "o": "lab:method/cnn", "anchor": "#map", "confidence": "high"}, {"s": "lab:claim/conv-is-cross-correlation", "p": "lab:assertedIn", "o": "lab:work/goodfellow2016deep", "anchor": "#ref", "confidence": "high"}, {"s": "lab:claim/conv-is-cross-correlation", "p": "lab:assertedIn", "o": "lab:work/mltut-cnn-formulas", "anchor": "#ref", "confidence": "high"}, {"s": "lab:claim/output-size-formula", "p": "lab:assertedIn", "o": "lab:work/dumoulin2016guide", "anchor": "#ref", "confidence": "high"}, {"s": "lab:claim/output-size-formula", "p": "lab:assertedIn", "o": "lab:work/mltut-cnn-formulas", "anchor": "#ref", "confidence": "high"}, {"s": "lab:claim/lenet-conv-subsampling", "p": "lab:assertedIn", "o": "lab:work/lecun1998gradient", "anchor": "#ref", "confidence": "high"}, {"s": "lab:method/cnn", "p": "lab:solves", "o": "lab:task/object-detection", "anchor": "#uses", "confidence": "high"}, {"s": "lab:method/cnn", "p": "lab:solves", "o": "lab:task/image-segmentation", "anchor": "#uses", "confidence": "high"}, {"s": "lab:method/cross-correlation", "p": "lab:prerequisiteOf", "o": "lab:method/transfer-learning", "anchor": "#uses", "confidence": "high"}, {"s": "lab:method/transfer-learning", "p": "lab:solves", "o": "lab:task/image-classification", "anchor": "#uses", "confidence": "high"}, {"s": "lab:method/lenet-5", "p": "lab:broader", "o": "lab:method/cnn", "anchor": "#atlas", "confidence": "high"}, {"s": "lab:method/alexnet", "p": "lab:broader", "o": "lab:method/cnn", "anchor": "#atlas", "confidence": "high"}, {"s": "lab:method/vgg", "p": "lab:broader", "o": "lab:method/cnn", "anchor": "#atlas", "confidence": "high"}, {"s": "lab:method/resnet", "p": "lab:broader", "o": "lab:method/cnn", "anchor": "#atlas", "confidence": "high"}, {"s": "lab:concept/skip-connection", "p": "lab:partOf", "o": "lab:method/resnet", "anchor": "#atlas", "confidence": "high"}, {"s": "lab:method/lenet-5", "p": "lab:prerequisiteOf", "o": "lab:method/alexnet", "anchor": "#atlas", "confidence": "high"}, {"s": "lab:method/alexnet", "p": "lab:prerequisiteOf", "o": "lab:method/vgg", "anchor": "#atlas", "confidence": "high"}, {"s": "lab:method/vgg", "p": "lab:prerequisiteOf", "o": "lab:method/resnet", "anchor": "#atlas", "confidence": "high"}, {"s": "lab:claim/lenet-conv-subsampling", "p": "lab:supports", "o": "lab:method/lenet-5", "anchor": "#atlas", "confidence": "high"}], "prov": [{"item": "lab:claim/conv-is-cross-correlation", "kind": "node", "work": "goodfellow2016deep", "loc": "9.1절", "factCard": "F01", "confidence": "high", "verified": "원문 미대조, 절 번호 미확인", "pageAnchor": "#r3"}, {"item": "lab:claim/conv-is-cross-correlation", "kind": "node", "work": "mltut-cnn-formulas", "loc": "① 주석", "factCard": "F01", "confidence": "high", "verified": "그림 대조", "pageAnchor": "#r3"}, {"item": "lab:claim/output-size-formula", "kind": "node", "work": "dumoulin2016guide", "loc": "관계식 6", "factCard": "F02", "confidence": "high", "verified": "원문 미대조, 식 번호 미확인", "pageAnchor": "#r5"}, {"item": "lab:claim/output-size-formula", "kind": "node", "work": "mltut-cnn-formulas", "loc": "②", "factCard": "F02", "confidence": "high", "verified": "그림 대조 + 검산", "pageAnchor": "#r5"}, {"item": "lab:claim/lenet-conv-subsampling", "kind": "node", "work": "lecun1998gradient", "loc": "II절", "factCard": "F03", "confidence": "high", "verified": "서지 웹 확인, 절 번호 미확인", "pageAnchor": "#map"}]}</script>
 <script type="application/ld+json" id="kg-ld">{"@context": {"skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/", "dct": "http://purl.org/dc/terms/", "prov": "http://www.w3.org/ns/prov#", "lab": "urn:lab:"}, "@graph": [{"@id": "urn:lab:question/how-cnn-recognizes-face", "@type": ["schema:Question", "lab:Question"], "skos:prefLabel": [{"@value": "컴퓨터는 숫자 64칸만 보고 어떻게 누구 얼굴인지 맞히나", "@language": "ko"}, {"@value": "How does a computer tell whose face it is from 64 numbers?", "@language": "en"}]}, {"@id": "urn:lab:question/face-or-hairstyle", "@type": ["schema:Question", "lab:Question"], "skos:prefLabel": [{"@value": "모형이 배운 것은 얼굴인가 머리 무늬인가", "@language": "ko"}, {"@value": "Did the model learn faces or hairstyle patterns?", "@language": "en"}]}, {"@id": "urn:lab:question/learned-filters-effect", "@type": ["schema:Question", "lab:Question"], "skos:prefLabel": [{"@value": "돋보기 숫자까지 학습하면 결과가 어떻게 달라지나", "@language": "ko"}, {"@value": "How do results change when filters are learned too?", "@language": "en"}]}, {"@id": "urn:lab:question/beyond-one-pixel-shift", "@type": ["schema:Question", "lab:Question"], "skos:prefLabel": [{"@value": "한 칸보다 큰 이동·회전·크기 변화에는 어떻게 대비하나", "@language": "ko"}, {"@value": "How to handle larger shifts, rotation and scale?", "@language": "en"}]}, {"@id": "urn:lab:method/cnn", "@type": ["skos:Concept", "lab:Method"], "skos:prefLabel": [{"@value": "합성곱 신경망", "@language": "ko"}, {"@value": "Convolutional neural network", "@language": "en"}], "skos:definition": {"@value": "작은 돋보기로 훑어 무늬를 찾고, 요약하고, 점수를 확률로 바꾸는 이미지 인식 신경망.", "@language": "ko"}, "lab:hasLimitation": [{"@id": "urn:lab:limitation/learns-only-seen-patterns"}], "lab:solves": [{"@id": "urn:lab:task/image-classification"}, {"@id": "urn:lab:task/object-detection"}, {"@id": "urn:lab:task/image-segmentation"}], "lab:evaluatedBy": [{"@id": "urn:lab:metric/validation-accuracy-shifted"}], "lab:evaluatedOn": [{"@id": "urn:lab:dataset/toy-dot-faces"}], "lab:demonstratedBy": [{"@id": "urn:lab:sim/sim-pipeline"}]}, {"@id": "urn:lab:method/template-matching", "@type": ["skos:Concept", "lab:Method"], "skos:prefLabel": [{"@value": "통째 비교(자리 그대로 비교)", "@language": "ko"}, {"@value": "Pixel-wise template matching", "@language": "en"}], "skos:definition": {"@value": "저장한 판과 새 판을 같은 자리끼리 비교해 같은 칸 수를 세는 방법.", "@language": "ko"}, "lab:hasLimitation": [{"@id": "urn:lab:limitation/position-bound"}], "lab:contrastsWith": [{"@id": "urn:lab:method/cnn"}], "lab:evaluatedBy": [{"@id": "urn:lab:metric/validation-accuracy-shifted"}], "lab:evaluatedOn": [{"@id": "urn:lab:dataset/toy-dot-faces"}]}, {"@id": "urn:lab:method/cross-correlation", "@type": ["skos:Concept", "lab:Method"], "skos:prefLabel": [{"@value": "합성곱(교차 상관)", "@language": "ko"}, {"@value": "Convolution (cross-correlation)", "@language": "en"}], "skos:definition": {"@value": "돋보기를 옮겨 가며 겹친 칸끼리 곱해서 더하는 계산. CNN 도구들은 돋보기를 뒤집지 않는다.", "@language": "ko"}, "lab:hasLimitation": [{"@id": "urn:lab:limitation/shrinking-map"}], "lab:prerequisiteOf": [{"@id": "urn:lab:concept/conv-output-size"}, {"@id": "urn:lab:method/relu"}, {"@id": "urn:lab:method/transfer-learning"}], "lab:partOf": [{"@id": "urn:lab:method/cnn"}], "lab:demonstratedBy": [{"@id": "urn:lab:sim/sim-conv-step"}]}, {"@id": "urn:lab:method/relu", "@type": ["skos:Concept", "lab:Method"], "skos:prefLabel": [{"@value": "ReLU", "@language": "ko"}, {"@value": "Rectified linear unit", "@language": "en"}], "skos:definition": {"@value": "0보다 작은 값을 0으로 바꾸는 규칙. f(x) = max(0, x).", "@language": "ko"}, "lab:prerequisiteOf": [{"@id": "urn:lab:method/max-pooling"}], "lab:partOf": [{"@id": "urn:lab:method/cnn"}]}, {"@id": "urn:lab:method/max-pooling", "@type": ["skos:Concept", "lab:Method"], "skos:prefLabel": [{"@value": "최대 풀링", "@language": "ko"}, {"@value": "Max pooling", "@language": "en"}], "skos:definition": {"@value": "구역마다 가장 큰 값 하나만 남기는 요약.", "@language": "ko"}, "lab:hasLimitation": [{"@id": "urn:lab:limitation/pooling-loses-position"}], "lab:prerequisiteOf": [{"@id": "urn:lab:concept/channel"}], "lab:partOf": [{"@id": "urn:lab:method/cnn"}], "lab:demonstratedBy": [{"@id": "urn:lab:sim/sim-pooling"}]}, {"@id": "urn:lab:method/average-pooling", "@type": ["skos:Concept", "lab:Method"], "skos:prefLabel": [{"@value": "평균 풀링", "@language": "ko"}, {"@value": "Average pooling", "@language": "en"}], "skos:definition": {"@value": "구역마다 평균을 남기는 요약.", "@language": "ko"}, "lab:contrastsWith": [{"@id": "urn:lab:method/max-pooling"}]}, {"@id": "urn:lab:method/flattening", "@type": ["skos:Concept", "lab:Method"], "skos:prefLabel": [{"@value": "펼치기", "@language": "ko"}, {"@value": "Flattening", "@language": "en"}], "skos:definition": {"@value": "여러 장의 판을 숫자 한 줄로 세우는 것. 길이는 C × H × W.", "@language": "ko"}, "lab:prerequisiteOf": [{"@id": "urn:lab:method/fully-connected-layer"}], "lab:partOf": [{"@id": "urn:lab:method/cnn"}]}, {"@id": "urn:lab:method/fully-connected-layer", "@type": ["skos:Concept", "lab:Method"], "skos:prefLabel": [{"@value": "완전연결층", "@language": "ko"}, {"@value": "Fully connected (dense) layer", "@language": "en"}], "skos:definition": {"@value": "모든 입력에 가중치를 곱해 더하는 층. y = Wx + b.", "@language": "ko"}, "lab:prerequisiteOf": [{"@id": "urn:lab:method/softmax"}, {"@id": "urn:lab:concept/parameter-count"}], "lab:partOf": [{"@id": "urn:lab:method/cnn"}]}, {"@id": "urn:lab:method/softmax", "@type": ["skos:Concept", "lab:Method"], "skos:prefLabel": [{"@value": "소프트맥스", "@language": "ko"}, {"@value": "Softmax", "@language": "en"}], "skos:definition": {"@value": "점수 여러 개를 합이 1인 확률로 바꾸는 계산.", "@language": "ko"}, "lab:prerequisiteOf": [{"@id": "urn:lab:concept/cross-entropy-loss"}], "lab:partOf": [{"@id": "urn:lab:method/cnn"}]}, {"@id": "urn:lab:method/gradient-descent", "@type": ["skos:Concept", "lab:Method"], "skos:prefLabel": [{"@value": "경사하강법", "@language": "ko"}, {"@value": "Gradient descent", "@language": "en"}], "skos:definition": {"@value": "벌점이 줄어드는 방향으로 손잡이를 조금씩 옮기는 학습 방법.", "@language": "ko"}, "lab:prerequisiteOf": [{"@id": "urn:lab:method/backpropagation"}], "lab:raises": [{"@id": "urn:lab:question/learned-filters-effect"}]}, {"@id": "urn:lab:method/backpropagation", "@type": ["skos:Concept", "lab:Method"], "skos:prefLabel": [{"@value": "역전파", "@language": "ko"}, {"@value": "Backpropagation", "@language": "en"}], "skos:definition": {"@value": "기울기를 뒤 층에서 앞 층으로 전하는 계산. 돋보기 숫자를 학습할 때 쓴다.", "@language": "ko"}}, {"@id": "urn:lab:concept/pixel-grid", "@type": ["skos:Concept", "lab:Concept"], "skos:prefLabel": [{"@value": "숫자판(픽셀 격자)", "@language": "ko"}, {"@value": "Pixel grid", "@language": "en"}], "skos:definition": {"@value": "사진을 칸으로 나누고 칸마다 밝기를 숫자로 적은 판. (H, W, C)로 크기를 적는다.", "@language": "ko"}, "lab:prerequisiteOf": [{"@id": "urn:lab:method/template-matching"}, {"@id": "urn:lab:method/cross-correlation"}]}, {"@id": "urn:lab:concept/kernel-filter", "@type": ["skos:Concept", "lab:Concept"], "skos:prefLabel": [{"@value": "돋보기(필터·커널)", "@language": "ko"}, {"@value": "Filter (kernel)", "@language": "en"}], "skos:definition": {"@value": "사진 위를 훑는 작은 숫자판. 숫자 배치가 찾는 무늬를 정한다.", "@language": "ko"}, "lab:partOf": [{"@id": "urn:lab:method/cross-correlation"}]}, {"@id": "urn:lab:concept/feature-map", "@type": ["skos:Concept", "lab:Concept"], "skos:prefLabel": [{"@value": "무늬 지도(특징 맵)", "@language": "ko"}, {"@value": "Feature map", "@language": "en"}], "skos:definition": {"@value": "돋보기가 자리마다 매긴 점수를 모은 판.", "@language": "ko"}, "lab:partOf": [{"@id": "urn:lab:method/cross-correlation"}]}, {"@id": "urn:lab:concept/conv-output-size", "@type": ["skos:Concept", "lab:Concept"], "skos:prefLabel": [{"@value": "출력 크기 공식", "@language": "ko"}, {"@value": "Convolution output size", "@language": "en"}], "skos:definition": {"@value": "⌊(H + 2P − K) ÷ S⌋ + 1. 돋보기가 설 수 있는 자리 수.", "@language": "ko"}, "lab:prerequisiteOf": [{"@id": "urn:lab:concept/padding"}, {"@id": "urn:lab:concept/stride"}], "lab:demonstratedBy": [{"@id": "urn:lab:sim/sim-output-size"}]}, {"@id": "urn:lab:concept/padding", "@type": ["skos:Concept", "lab:Concept"], "skos:prefLabel": [{"@value": "패딩(덧대기)", "@language": "ko"}, {"@value": "Padding", "@language": "en"}], "skos:definition": {"@value": "입력 둘레에 0을 덧대는 것.", "@language": "ko"}}, {"@id": "urn:lab:concept/stride", "@type": ["skos:Concept", "lab:Concept"], "skos:prefLabel": [{"@value": "스트라이드(건너뛰기)", "@language": "ko"}, {"@value": "Stride", "@language": "en"}], "skos:definition": {"@value": "돋보기가 한 번에 건너뛰는 칸 수.", "@language": "ko"}, "lab:hasLimitation": [{"@id": "urn:lab:limitation/stride-skips"}]}, {"@id": "urn:lab:concept/translation-tolerance", "@type": ["skos:Concept", "lab:Concept"], "skos:prefLabel": [{"@value": "자리 변화에 견디기", "@language": "ko"}, {"@value": "Tolerance to small translations", "@language": "en"}], "skos:definition": {"@value": "같은 돋보기를 모든 자리에 쓰고 구역으로 요약하기 때문에 작은 밀림에 덜 흔들리는 성질.", "@language": "ko"}, "lab:relatedTo": [{"@id": "urn:lab:concept/weight-sharing"}, {"@id": "urn:lab:method/max-pooling"}], "lab:demonstratedBy": [{"@id": "urn:lab:sim/sim-duel"}], "lab:raises": [{"@id": "urn:lab:question/beyond-one-pixel-shift"}]}, {"@id": "urn:lab:concept/channel", "@type": ["skos:Concept", "lab:Concept"], "skos:prefLabel": [{"@value": "채널", "@language": "ko"}, {"@value": "Channel", "@language": "en"}], "skos:definition": {"@value": "포개 놓은 판의 장 수. 돋보기 개수만큼 무늬 지도가 생긴다.", "@language": "ko"}, "lab:prerequisiteOf": [{"@id": "urn:lab:method/flattening"}]}, {"@id": "urn:lab:concept/logit", "@type": ["skos:Concept", "lab:Concept"], "skos:prefLabel": [{"@value": "로짓", "@language": "ko"}, {"@value": "Logit", "@language": "en"}], "skos:definition": {"@value": "확률로 바꾸기 전의 점수.", "@language": "ko"}, "lab:partOf": [{"@id": "urn:lab:method/softmax"}]}, {"@id": "urn:lab:concept/cross-entropy-loss", "@type": ["skos:Concept", "lab:Concept"], "skos:prefLabel": [{"@value": "손실(교차 엔트로피)", "@language": "ko"}, {"@value": "Cross-entropy loss", "@language": "en"}], "skos:definition": {"@value": "정답에 준 확률이 낮을수록 커지는 벌점. L = −Σ y log ŷ.", "@language": "ko"}, "lab:prerequisiteOf": [{"@id": "urn:lab:method/gradient-descent"}]}, {"@id": "urn:lab:concept/parameter-count", "@type": ["skos:Concept", "lab:Concept"], "skos:prefLabel": [{"@value": "파라미터 수", "@language": "ko"}, {"@value": "Parameter count", "@language": "en"}], "skos:definition": {"@value": "학습으로 바뀌는 숫자의 개수. 합성곱 층 (Kh·Kw·Cin + 1)·Cout, 완전연결층 (nin + 1)·nout.", "@language": "ko"}}, {"@id": "urn:lab:concept/weight-sharing", "@type": ["skos:Concept", "lab:Concept"], "skos:prefLabel": [{"@value": "가중치 공유", "@language": "ko"}, {"@value": "Weight sharing", "@language": "en"}], "skos:definition": {"@value": "같은 돋보기를 모든 자리에 쓰는 것. 사진이 커져도 돋보기의 손잡이 수는 늘지 않는다.", "@language": "ko"}, "lab:broader": [{"@id": "urn:lab:concept/parameter-count"}]}, {"@id": "urn:lab:task/image-classification", "@type": ["skos:Concept", "lab:Task"], "skos:prefLabel": [{"@value": "이미지 분류", "@language": "ko"}, {"@value": "Image classification", "@language": "en"}], "skos:definition": {"@value": "사진 한 장이 정해진 후보 중 무엇인지 고르는 문제.", "@language": "ko"}, "lab:raises": [{"@id": "urn:lab:question/how-cnn-recognizes-face"}]}, {"@id": "urn:lab:task/object-detection", "@type": ["skos:Concept", "lab:Task"], "skos:prefLabel": [{"@value": "객체 탐지", "@language": "ko"}, {"@value": "Object detection", "@language": "en"}], "skos:definition": {"@value": "한 사진 속 여러 물체를 찾아 상자와 이름표를 붙이는 문제.", "@language": "ko"}}, {"@id": "urn:lab:task/image-segmentation", "@type": ["skos:Concept", "lab:Task"], "skos:prefLabel": [{"@value": "이미지 분할", "@language": "ko"}, {"@value": "Image segmentation", "@language": "en"}], "skos:definition": {"@value": "칸(픽셀)마다 무엇인지 답하는 문제. 종류별로 칠하면 의미 분할, 물체 하나하나를 따로 칠하면 개체 분할.", "@language": "ko"}}, {"@id": "urn:lab:method/transfer-learning", "@type": ["skos:Concept", "lab:Method"], "skos:prefLabel": [{"@value": "전이 학습", "@language": "ko"}, {"@value": "Transfer learning", "@language": "en"}], "skos:definition": {"@value": "큰 데이터로 미리 배운 모형을 가져와 새 과제에 맞게 일부만 다시 배우는 방법. 돋보기를 고정하고 뒤에 분류기만 붙이면 특징 추출.", "@language": "ko"}, "lab:solves": [{"@id": "urn:lab:task/image-classification"}]}, {"@id": "urn:lab:metric/validation-accuracy-shifted", "@type": ["skos:Concept", "lab:Metric"], "skos:prefLabel": [{"@value": "한 칸 밀린 얼굴 정확도", "@language": "ko"}, {"@value": "Accuracy on one-pixel-shifted faces", "@language": "en"}], "skos:definition": {"@value": "연습 때 보지 못한, 한 칸 밀린 얼굴 120장에서 맞힌 비율. 이 페이지의 대결 판정 기준.", "@language": "ko"}}, {"@id": "urn:lab:dataset/toy-dot-faces", "@type": ["schema:Dataset", "lab:Dataset"], "skos:prefLabel": [{"@value": "8×8 도트 얼굴 장난감 데이터", "@language": "ko"}, {"@value": "Toy 8×8 dot-face data", "@language": "en"}], "skos:definition": {"@value": "하루·시아·모아의 머리 모양만 다르게 그린 도식에 잡음을 섞은 설명용 데이터.", "@language": "ko"}}, {"@id": "urn:lab:limitation/position-bound", "@type": ["lab:Limitation"], "skos:prefLabel": [{"@value": "자리가 바뀌면 깨진다", "@language": "ko"}, {"@value": "Breaks when position changes", "@language": "en"}], "skos:definition": {"@value": "통째 비교는 같은 무늬라도 한 칸 밀리면 점수가 무너진다.", "@language": "ko"}, "lab:addressedBy": [{"@id": "urn:lab:method/cross-correlation"}]}, {"@id": "urn:lab:limitation/shrinking-map", "@type": ["lab:Limitation"], "skos:prefLabel": [{"@value": "훑을수록 지도가 줄어든다", "@language": "ko"}, {"@value": "Feature map shrinks", "@language": "en"}], "skos:definition": {"@value": "덧대지 않으면 훑을 때마다 가장자리만큼 출력이 줄어든다.", "@language": "ko"}, "lab:addressedBy": [{"@id": "urn:lab:concept/padding"}]}, {"@id": "urn:lab:limitation/stride-skips", "@type": ["lab:Limitation"], "skos:prefLabel": [{"@value": "건너뛰면 놓치는 자리가 생긴다", "@language": "ko"}, {"@value": "Stride may skip the best match", "@language": "en"}], "skos:definition": {"@value": "건너뛰다가 무늬가 딱 맞는 자리를 지나칠 수 있다.", "@language": "ko"}, "lab:addressedBy": [{"@id": "urn:lab:method/max-pooling"}]}, {"@id": "urn:lab:limitation/pooling-loses-position", "@type": ["lab:Limitation"], "skos:prefLabel": [{"@value": "구역 안의 위치가 지워진다", "@language": "ko"}, {"@value": "Pooling discards position within window", "@language": "en"}], "skos:definition": {"@value": "풀링은 구역 안에서 큰 값이 어디 있었는지 버린다.", "@language": "ko"}}, {"@id": "urn:lab:limitation/learns-only-seen-patterns", "@type": ["lab:Limitation"], "skos:prefLabel": [{"@value": "배운 무늬 밖은 틀린다", "@language": "ko"}, {"@value": "Fails outside trained patterns", "@language": "en"}], "skos:definition": {"@value": "모형은 연습 데이터에서 후보를 가르는 데 쓸모 있던 무늬만 배운다. 머리띠만 바꿔도 답이 바뀐다.", "@language": "ko"}, "lab:raises": [{"@id": "urn:lab:question/face-or-hairstyle"}]}, {"@id": "urn:lab:analogy/stencil-filter", "@type": ["lab:Analogy"], "skos:prefLabel": [{"@value": "스텐실 본 ↔ 필터", "@language": "ko"}, {"@value": "Stencil ↔ filter", "@language": "en"}], "skos:definition": {"@value": "본을 대 보며 무늬가 맞는 자리를 찾는다.", "@language": "ko"}, "lab:analogyOf": [{"@id": "urn:lab:concept/kernel-filter"}]}, {"@id": "urn:lab:analogy/class-top-score-pooling", "@type": ["lab:Analogy"], "skos:prefLabel": [{"@value": "반별 최고 점수 ↔ 최대 풀링", "@language": "ko"}, {"@value": "Top score per class ↔ max pooling", "@language": "en"}], "skos:definition": {"@value": "반마다 최고 점수 하나만 적어 낸다.", "@language": "ko"}, "lab:analogyOf": [{"@id": "urn:lab:method/max-pooling"}]}, {"@id": "urn:lab:analogy/weighted-grades-dense", "@type": ["lab:Analogy"], "skos:prefLabel": [{"@value": "과목별 가중 점수 ↔ 완전연결층", "@language": "ko"}, {"@value": "Weighted grades ↔ dense layer", "@language": "en"}], "skos:definition": {"@value": "과목 점수에 가중치를 곱해 더한다.", "@language": "ko"}, "lab:analogyOf": [{"@id": "urn:lab:method/fully-connected-layer"}]}, {"@id": "urn:lab:analogy/shower-knob-gradient-descent", "@type": ["lab:Analogy"], "skos:prefLabel": [{"@value": "샤워기 손잡이 ↔ 경사하강법", "@language": "ko"}, {"@value": "Shower knob ↔ gradient descent", "@language": "en"}], "skos:definition": {"@value": "조금 돌려 보고 반대로 조금 돌리기를 되풀이한다.", "@language": "ko"}, "lab:analogyOf": [{"@id": "urn:lab:method/gradient-descent"}]}, {"@id": "urn:lab:sim/sim-conv-step", "@type": ["lab:Simulation"], "skos:prefLabel": [{"@value": "한 자리씩 곱해서 더하기", "@language": "ko"}, {"@value": "Step-by-step convolution", "@language": "en"}]}, {"@id": "urn:lab:sim/sim-output-size", "@type": ["lab:Simulation"], "skos:prefLabel": [{"@value": "출력 크기 계산기", "@language": "ko"}, {"@value": "Output size calculator", "@language": "en"}]}, {"@id": "urn:lab:sim/sim-pooling", "@type": ["lab:Simulation"], "skos:prefLabel": [{"@value": "구역마다 하나씩 고르기", "@language": "ko"}, {"@value": "Step-by-step pooling", "@language": "en"}]}, {"@id": "urn:lab:sim/sim-pipeline", "@type": ["lab:Simulation"], "skos:prefLabel": [{"@value": "얼굴 한 장이 확률이 되기까지", "@language": "ko"}, {"@value": "End-to-end pipeline", "@language": "en"}]}, {"@id": "urn:lab:sim/sim-duel", "@type": ["lab:Simulation"], "skos:prefLabel": [{"@value": "가운데만 배우고 밀린 얼굴 맞히기", "@language": "ko"}, {"@value": "Duel: train centered, test shifted", "@language": "en"}]}, {"@id": "urn:lab:claim/conv-is-cross-correlation", "@type": ["schema:Claim", "lab:Claim"], "skos:prefLabel": [{"@value": "대부분의 CNN 라이브러리는 커널을 뒤집지 않는 교차 상관을 합성곱이라 부르며 쓴다", "@language": "ko"}, {"@value": "Most CNN libraries implement cross-correlation and call it convolution", "@language": "en"}], "lab:supports": [{"@id": "urn:lab:method/cross-correlation"}], "lab:assertedIn": [{"@id": "urn:lab:work/goodfellow2016deep"}, {"@id": "urn:lab:work/mltut-cnn-formulas"}]}, {"@id": "urn:lab:claim/output-size-formula", "@type": ["schema:Claim", "lab:Claim"], "skos:prefLabel": [{"@value": "패딩 P, 스트라이드 S일 때 출력 한 변은 ⌊(H + 2P − K)/S⌋ + 1 (팽창 1, 양쪽 같은 패딩)", "@language": "ko"}, {"@value": "Output size is floor((H + 2P − K)/S) + 1 for dilation 1 and symmetric padding", "@language": "en"}], "lab:supports": [{"@id": "urn:lab:concept/conv-output-size"}], "lab:assertedIn": [{"@id": "urn:lab:work/dumoulin2016guide"}, {"@id": "urn:lab:work/mltut-cnn-formulas"}]}, {"@id": "urn:lab:claim/lenet-conv-subsampling", "@type": ["schema:Claim", "lab:Claim"], "skos:prefLabel": [{"@value": "합성곱과 부분 표본화(풀링)를 번갈아 쌓은 신경망이 손글씨 숫자 인식에 쓰였다", "@language": "ko"}, {"@value": "Networks alternating convolution and subsampling were applied to handwritten digit recognition", "@language": "en"}], "lab:supports": [{"@id": "urn:lab:method/cnn"}, {"@id": "urn:lab:method/lenet-5"}], "lab:assertedIn": [{"@id": "urn:lab:work/lecun1998gradient"}]}, {"@id": "urn:lab:work/mltut-cnn-formulas", "@type": ["schema:CreativeWork", "lab:Work"], "skos:prefLabel": [{"@value": "CNN 공식 인포그래픽 (ML Tut)", "@language": "ko"}, {"@value": "Convolutional Neural Network (CNN) Formulas infographic", "@language": "en"}]}, {"@id": "urn:lab:work/lecun1998gradient", "@type": ["schema:CreativeWork", "lab:Work"], "skos:prefLabel": [{"@value": "LeCun 외 (1998)", "@language": "ko"}, {"@value": "LeCun et al. (1998)", "@language": "en"}]}, {"@id": "urn:lab:work/goodfellow2016deep", "@type": ["schema:CreativeWork", "lab:Work"], "skos:prefLabel": [{"@value": "Goodfellow 외 (2016) 『Deep Learning』", "@language": "ko"}, {"@value": "Goodfellow et al. (2016) Deep Learning", "@language": "en"}]}, {"@id": "urn:lab:method/lenet-5", "@type": ["skos:Concept", "lab:Method"], "skos:prefLabel": [{"@value": "LeNet-5", "@language": "ko"}, {"@value": "LeNet-5", "@language": "en"}], "skos:definition": {"@value": "1998년의 초기 CNN. 합성곱 층과 요약 층을 번갈아 두 번 쌓아 손글씨 숫자를 읽었다.", "@language": "ko"}, "lab:broader": [{"@id": "urn:lab:method/cnn"}], "lab:prerequisiteOf": [{"@id": "urn:lab:method/alexnet"}]}, {"@id": "urn:lab:method/alexnet", "@type": ["skos:Concept", "lab:Method"], "skos:prefLabel": [{"@value": "AlexNet", "@language": "ko"}, {"@value": "AlexNet", "@language": "en"}], "skos:definition": {"@value": "2012년 ImageNet 대회에서 우승한 깊은 CNN. ReLU와 GPU 학습을 썼다.", "@language": "ko"}, "lab:broader": [{"@id": "urn:lab:method/cnn"}], "lab:prerequisiteOf": [{"@id": "urn:lab:method/vgg"}]}, {"@id": "urn:lab:method/vgg", "@type": ["skos:Concept", "lab:Method"], "skos:prefLabel": [{"@value": "VGG", "@language": "ko"}, {"@value": "VGG", "@language": "en"}], "skos:definition": {"@value": "3×3 필터만으로 16~19층까지 쌓은 CNN.", "@language": "ko"}, "lab:broader": [{"@id": "urn:lab:method/cnn"}], "lab:prerequisiteOf": [{"@id": "urn:lab:method/resnet"}]}, {"@id": "urn:lab:method/resnet", "@type": ["skos:Concept", "lab:Method"], "skos:prefLabel": [{"@value": "ResNet", "@language": "ko"}, {"@value": "ResNet", "@language": "en"}], "skos:definition": {"@value": "건너뛰는 연결을 넣어 50~152층까지 쌓은 CNN.", "@language": "ko"}, "lab:broader": [{"@id": "urn:lab:method/cnn"}]}, {"@id": "urn:lab:concept/skip-connection", "@type": ["skos:Concept", "lab:Concept"], "skos:prefLabel": [{"@value": "건너뛰는 연결", "@language": "ko"}, {"@value": "Skip (residual) connection", "@language": "en"}], "skos:definition": {"@value": "몇 층의 결과 F(x)에 입력 x를 그대로 더해 내보내는 지름길. 출력 = F(x) + x.", "@language": "ko"}, "lab:partOf": [{"@id": "urn:lab:method/resnet"}]}, {"@id": "urn:lab:work/krizhevsky2012imagenet", "@type": ["schema:CreativeWork", "lab:Work"], "skos:prefLabel": [{"@value": "Krizhevsky 외 (2012)", "@language": "ko"}, {"@value": "Krizhevsky et al. (2012)", "@language": "en"}]}, {"@id": "urn:lab:work/simonyan2014very", "@type": ["schema:CreativeWork", "lab:Work"], "skos:prefLabel": [{"@value": "Simonyan·Zisserman (2014)", "@language": "ko"}, {"@value": "Simonyan & Zisserman (2014)", "@language": "en"}]}, {"@id": "urn:lab:work/he2016deep", "@type": ["schema:CreativeWork", "lab:Work"], "skos:prefLabel": [{"@value": "He 외 (2016)", "@language": "ko"}, {"@value": "He et al. (2016)", "@language": "en"}]}, {"@id": "urn:lab:work/cnn-notes-ch7-8", "@type": ["schema:CreativeWork", "lab:Work"], "skos:prefLabel": [{"@value": "CNN 노트 도표 7·8장", "@language": "ko"}, {"@value": "CNN notes infographic, ch. 7–8", "@language": "en"}]}, {"@id": "urn:lab:work/dumoulin2016guide", "@type": ["schema:CreativeWork", "lab:Work"], "skos:prefLabel": [{"@value": "Dumoulin·Visin (2016)", "@language": "ko"}, {"@value": "Dumoulin & Visin (2016)", "@language": "en"}]}]}</script>
-<script type="application/json" id="refs-raw">[{"id": "mltut-cnn-formulas", "type": "graphic", "title": "Convolutional Neural Network (CNN) Formulas — Key formulas and concepts to understand how CNNs work", "author": [{"literal": "ML Tut"}], "issued": {"date-parts": [[2026]]}, "container-title": "インフォグラフィック（ユーザー提供の図）", "URL": "", "lab": {"n": 1, "what": "CNNの公式10個と例題の数字（畳み込み2・5・1・2、プーリング6・4・4・3と3.75・2.25・1.75・1.50、ソフトマックス0.66・0.24・0.10、出力サイズ32）", "work": "lab:work/mltut-cnn-formulas", "role": "primary", "supports": ["lab:claim/conv-is-cross-correlation", "lab:claim/output-size-formula"], "verified": {"title": true, "authors": false, "year": false, "venue": false, "doi": false, "pages": false}, "checkedBy": "図との照合＋検算 2026-11-12", "note": "図の左上の表示（ML Tut）のみ確認。元の掲載先・掲載日は未確認。例題の数字はすべて検算済み"}}, {"id": "lecun1998gradient", "type": "article-journal", "title": "Gradient-based learning applied to document recognition", "author": [{"family": "LeCun", "given": "Yann"}, {"family": "Bottou", "given": "Léon"}, {"family": "Bengio", "given": "Yoshua"}, {"family": "Haffner", "given": "Patrick"}], "issued": {"date-parts": [[1998]]}, "container-title": "Proceedings of the IEEE", "volume": "86", "issue": "11", "page": "2278-2324", "DOI": "10.1109/5.726791", "URL": "https://doi.org/10.1109/5.726791", "lab": {"n": 2, "what": "畳み込みと部分サンプリングを交互に積むニューラルネットワーク（LeNet-5）— CNN構造の古典的文献", "work": "lab:work/lecun1998gradient", "role": "background", "supports": ["lab:claim/lenet-conv-subsampling"], "verified": {"title": true, "authors": true, "year": true, "venue": true, "doi": true, "pages": true}, "checkedBy": "ウェブ検索 2026-11-12（巻・号・ページ・DOIを確認）", "note": "本文の節番号は原文との照合が必要"}}, {"id": "goodfellow2016deep", "type": "book", "title": "Deep Learning", "author": [{"family": "Goodfellow", "given": "Ian"}, {"family": "Bengio", "given": "Yoshua"}, {"family": "Courville", "given": "Aaron"}], "issued": {"date-parts": [[2016]]}, "container-title": "MIT Press", "URL": "https://www.deeplearningbook.org/", "lab": {"n": 3, "what": "9章 畳み込みニューラルネットワーク — 相互相関、プーリング、重み共有の解説", "work": "lab:work/goodfellow2016deep", "role": "background", "supports": ["lab:claim/conv-is-cross-correlation"], "verified": {"title": true, "authors": true, "year": true, "venue": true, "doi": false, "pages": false}, "checkedBy": "原文未照合（広く知られた書誌）", "note": "節番号は原文との照合が必要"}}, {"id": "dumoulin2016guide", "type": "article", "title": "A guide to convolution arithmetic for deep learning", "author": [{"family": "Dumoulin", "given": "Vincent"}, {"family": "Visin", "given": "Francesco"}], "issued": {"date-parts": [[2016]]}, "container-title": "arXiv:1603.07285", "URL": "https://arxiv.org/abs/1603.07285", "lab": {"n": 4, "what": "畳み込み出力サイズの公式 ⌊(i + 2p − k)/s⌋ + 1", "work": "lab:work/dumoulin2016guide", "role": "background", "supports": ["lab:claim/output-size-formula"], "verified": {"title": true, "authors": true, "year": true, "venue": true, "doi": false, "pages": false}, "checkedBy": "原文未照合（広く知られた書誌）", "note": "関係式の番号は原文との照合が必要"}}, {"id": "cnn-notes-ch7-8", "type": "graphic", "title": "7. Convolutional Neural Networks — CNN / 8. CNN Applications（ノート形式の図表2枚）", "author": [{"literal": "出典未確認"}], "issued": {"date-parts": [[2026]]}, "container-title": "インフォグラフィック（ユーザー提供の図）", "URL": "", "lab": {"n": 5, "what": "CNNの用途4つ、境界検出フィルタ、有名な構造4つの目次。図は使わず分類だけ参考", "work": "lab:work/cnn-notes-ch7-8", "role": "background", "supports": [], "verified": {"title": true, "authors": false, "year": false, "venue": false, "doi": false, "pages": false}, "checkedBy": "図との照合 2026-11-12", "note": "作成者・掲載先は未確認。7.2の畳み込み例題の値と8.6のLeNet出力数（100）は検算と合わないため使わない"}}, {"id": "krizhevsky2012imagenet", "type": "paper-conference", "title": "ImageNet Classification with Deep Convolutional Neural Networks", "author": [{"family": "Krizhevsky", "given": "Alex"}, {"family": "Sutskever", "given": "Ilya"}, {"family": "Hinton", "given": "Geoffrey E."}], "issued": {"date-parts": [[2012]]}, "container-title": "Advances in Neural Information Processing Systems 25", "URL": "", "lab": {"n": 6, "what": "AlexNet — 2012年 ImageNet コンテスト優勝、学習層8層、パラメータ約6千万", "work": "lab:work/krizhevsky2012imagenet", "role": "background", "supports": [], "verified": {"title": true, "authors": true, "year": true, "venue": true, "doi": false, "pages": false}, "checkedBy": "原文未照合（広く知られた書誌）", "note": "層数・パラメータ数は広く引用される丸めた値。原文との照合が必要"}}, {"id": "simonyan2014very", "type": "article", "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition", "author": [{"family": "Simonyan", "given": "Karen"}, {"family": "Zisserman", "given": "Andrew"}], "issued": {"date-parts": [[2014]]}, "container-title": "arXiv:1409.1556", "URL": "https://arxiv.org/abs/1409.1556", "lab": {"n": 7, "what": "VGG — 3×3 filters, 16–19 layers; VGG-16 has about 138 million parameters.", "work": "lab:work/simonyan2014very", "role": "background", "supports": [], "verified": {"title": true, "authors": true, "year": true, "venue": true, "doi": false, "pages": false}, "checkedBy": "原文未照合（広く知られた書誌）", "note": "層数・パラメータ数は広く引用される丸めた値。原文との照合が必要"}}, {"id": "he2016deep", "type": "paper-conference", "title": "Deep Residual Learning for Image Recognition", "author": [{"family": "He", "given": "Kaiming"}, {"family": "Zhang", "given": "Xiangyu"}, {"family": "Ren", "given": "Shaoqing"}, {"family": "Sun", "given": "Jian"}], "issued": {"date-parts": [[2016]]}, "container-title": "IEEE Conference on Computer Vision and Pattern Recognition (CVPR)", "URL": "https://arxiv.org/abs/1512.03385", "lab": {"n": 8, "what": "ResNet — 飛び越す接続、50・101・152層、ResNet-50のパラメータ約2,560万（arXiv公開 2015）", "work": "lab:work/he2016deep", "role": "background", "supports": [], "verified": {"title": true, "authors": true, "year": true, "venue": true, "doi": false, "pages": false}, "checkedBy": "原文未照合（広く知られた書誌）", "note": "層数・パラメータ数は広く引用される丸めた値。原文との照合が必要"}}]</script>
+<script type="application/json" id="refs-raw">[{"id": "mltut-cnn-formulas", "type": "graphic", "title": "Convolutional Neural Network (CNN) Formulas — Key formulas and concepts to understand how CNNs work", "author": [{"literal": "ML Tut"}], "issued": {"date-parts": [[2026]]}, "container-title": "インフォグラフィック（ユーザー提供の図）", "URL": "", "lab": {"n": 1, "what": "CNNの公式10個と例題の数字（畳み込み2・5・1・2、プーリング6・4・4・3と3.75・2.25・1.75・1.50、ソフトマックス0.66・0.24・0.10、出力サイズ32）", "work": "lab:work/mltut-cnn-formulas", "role": "primary", "supports": ["lab:claim/conv-is-cross-correlation", "lab:claim/output-size-formula"], "verified": {"title": true, "authors": false, "year": false, "venue": false, "doi": false, "pages": false}, "checkedBy": "図との照合＋検算 2026-11-12", "note": "図の左上の表示（ML Tut）のみ確認。元の掲載先・掲載日は未確認。例題の数字はすべて検算済み"}}, {"id": "lecun1998gradient", "type": "article-journal", "title": "Gradient-based learning applied to document recognition", "author": [{"family": "LeCun", "given": "Yann"}, {"family": "Bottou", "given": "Léon"}, {"family": "Bengio", "given": "Yoshua"}, {"family": "Haffner", "given": "Patrick"}], "issued": {"date-parts": [[1998]]}, "container-title": "Proceedings of the IEEE", "volume": "86", "issue": "11", "page": "2278-2324", "DOI": "10.1109/5.726791", "URL": "https://doi.org/10.1109/5.726791", "lab": {"n": 2, "what": "畳み込みと部分サンプリングを交互に積むニューラルネットワーク（LeNet-5）— CNN構造の古典的文献", "work": "lab:work/lecun1998gradient", "role": "background", "supports": ["lab:claim/lenet-conv-subsampling"], "verified": {"title": true, "authors": true, "year": true, "venue": true, "doi": true, "pages": true}, "checkedBy": "ウェブ検索 2026-11-12（巻・号・ページ・DOIを確認）", "note": "本文の節番号は原文との照合が必要"}}, {"id": "goodfellow2016deep", "type": "book", "title": "Deep Learning", "author": [{"family": "Goodfellow", "given": "Ian"}, {"family": "Bengio", "given": "Yoshua"}, {"family": "Courville", "given": "Aaron"}], "issued": {"date-parts": [[2016]]}, "container-title": "MIT Press", "URL": "https://www.deeplearningbook.org/", "lab": {"n": 3, "what": "9章 畳み込みニューラルネットワーク — 相互相関、プーリング、重み共有の解説", "work": "lab:work/goodfellow2016deep", "role": "background", "supports": ["lab:claim/conv-is-cross-correlation"], "verified": {"title": true, "authors": true, "year": true, "venue": true, "doi": false, "pages": false}, "checkedBy": "原文未照合（広く知られた書誌）", "note": "節番号は原文との照合が必要"}}, {"id": "dumoulin2016guide", "type": "article", "title": "A guide to convolution arithmetic for deep learning", "author": [{"family": "Dumoulin", "given": "Vincent"}, {"family": "Visin", "given": "Francesco"}], "issued": {"date-parts": [[2016]]}, "container-title": "arXiv:1603.07285", "URL": "https://arxiv.org/abs/1603.07285", "lab": {"n": 4, "what": "畳み込み出力サイズの公式 ⌊(i + 2p − k)/s⌋ + 1", "work": "lab:work/dumoulin2016guide", "role": "background", "supports": ["lab:claim/output-size-formula"], "verified": {"title": true, "authors": true, "year": true, "venue": true, "doi": false, "pages": false}, "checkedBy": "原文未照合（広く知られた書誌）", "note": "関係式の番号は原文との照合が必要"}}, {"id": "cnn-notes-ch7-8", "type": "graphic", "title": "7. Convolutional Neural Networks — CNN / 8. CNN Applications（ノート形式の図表2枚）", "author": [{"literal": "出典未確認"}], "issued": {"date-parts": [[2026]]}, "container-title": "インフォグラフィック（ユーザー提供の図）", "URL": "", "lab": {"n": 5, "what": "CNNの用途4つ、境界検出フィルタ、有名な構造4つの目次。図は使わず分類だけ参考", "work": "lab:work/cnn-notes-ch7-8", "role": "background", "supports": [], "verified": {"title": true, "authors": false, "year": false, "venue": false, "doi": false, "pages": false}, "checkedBy": "図との照合 2026-11-12", "note": "作成者・掲載先は未確認。7.2の畳み込み例題の値と8.6のLeNet出力数（100）は検算と合わないため使わない"}}, {"id": "krizhevsky2012imagenet", "type": "paper-conference", "title": "ImageNet Classification with Deep Convolutional Neural Networks", "author": [{"family": "Krizhevsky", "given": "Alex"}, {"family": "Sutskever", "given": "Ilya"}, {"family": "Hinton", "given": "Geoffrey E."}], "issued": {"date-parts": [[2012]]}, "container-title": "Advances in Neural Information Processing Systems 25", "URL": "", "lab": {"n": 6, "what": "AlexNet — 2012年 ImageNet コンテスト優勝、学習層8層、パラメータ約6千万", "work": "lab:work/krizhevsky2012imagenet", "role": "background", "supports": [], "verified": {"title": true, "authors": true, "year": true, "venue": true, "doi": false, "pages": false}, "checkedBy": "原文未照合（広く知られた書誌）", "note": "層数・パラメータ数は広く引用される丸めた値。原文との照合が必要"}}, {"id": "simonyan2014very", "type": "article", "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition", "author": [{"family": "Simonyan", "given": "Karen"}, {"family": "Zisserman", "given": "Andrew"}], "issued": {"date-parts": [[2014]]}, "container-title": "arXiv:1409.1556", "URL": "https://arxiv.org/abs/1409.1556", "lab": {"n": 7, "what": "VGG — 3×3 필터로 16~19층, VGG-16 파라미터 약 1억 3,800만", "work": "lab:work/simonyan2014very", "role": "background", "supports": [], "verified": {"title": true, "authors": true, "year": true, "venue": true, "doi": false, "pages": false}, "checkedBy": "原文未照合（広く知られた書誌）", "note": "層数・パラメータ数は広く引用される丸めた値。原文との照合が必要"}}, {"id": "he2016deep", "type": "paper-conference", "title": "Deep Residual Learning for Image Recognition", "author": [{"family": "He", "given": "Kaiming"}, {"family": "Zhang", "given": "Xiangyu"}, {"family": "Ren", "given": "Shaoqing"}, {"family": "Sun", "given": "Jian"}], "issued": {"date-parts": [[2016]]}, "container-title": "IEEE Conference on Computer Vision and Pattern Recognition (CVPR)", "URL": "https://arxiv.org/abs/1512.03385", "lab": {"n": 8, "what": "ResNet — 飛び越す接続、50・101・152層、ResNet-50のパラメータ約2,560万（arXiv公開 2015）", "work": "lab:work/he2016deep", "role": "background", "supports": [], "verified": {"title": true, "authors": true, "year": true, "venue": true, "doi": false, "pages": false}, "checkedBy": "原文未照合（広く知られた書誌）", "note": "層数・パラメータ数は広く引用される丸めた値。原文との照合が必要"}}]</script>
 <script type="application/json" id="meta-raw">{"title": "顔当てゲーム — 20章で学ぶCNN", "series": "AI研究室 解説ダッシュボード", "number": "", "creator": [{"name": "Ahn Sangsun", "role": "author", "affiliation": "株式会社M-Robo 代表", "url": "https://adminmrobo.github.io/who_am_i/who_am_i.html"}], "contributor": [{"name": "AI補助による制作", "role": "assistant"}], "date": "2026-11-12", "version": "1.0", "language": ["ko"], "license": "", "url": "https://adminmrobo.github.io/cnn_face_game_lab/", "about": ["lab:method/cnn", "lab:method/cross-correlation", "lab:method/max-pooling", "lab:method/softmax", "lab:concept/cross-entropy-loss"], "educationalLevel": "入門", "learningResourceType": "interactive explainer", "basedOn": ["mltut-cnn-formulas"], "suggestedCitation": "アン・サンソン（2026）．顔当てゲーム — 20章で学ぶCNN．AI研究室 解説ダッシュボード，v1.0．"}</script>
 <script>
 /* 캐릭터 팩 https://github.com/adminmrobo/fruitfly-lab-expressions @ 86d04ac, 96px, 37장, 165.9 KB */
